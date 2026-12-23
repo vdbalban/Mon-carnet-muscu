@@ -75,10 +75,24 @@ form .ck{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--in
 .sug{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.sug button{flex:none}
 dialog p+p{margin-top:10px}.col{display:grid;gap:10px;margin-top:18px}
 .tip{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--fill)}
+.acl{grid-column:1/-1;margin-top:-6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.acl button{display:block;width:100%;text-align:left;border-radius:0;background:none;padding:8px 12px;font-weight:400;border-bottom:1px solid var(--line)}
+.acl button:last-child{border-bottom:0}.acl button b{display:block;font-weight:600}.acl button small{color:var(--mut);font-size:13px}
+.acl button[aria-selected=true]{background:var(--fill)}
+#f-note{grid-column:1/-1;margin-top:-4px;font-size:14px}
+#tuto{padding:0;overflow:hidden;width:min(440px,calc(100vw - 24px));max-height:94dvh}#tuto[open]{display:flex;flex-direction:column}
+.tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}.tr::-webkit-scrollbar{display:none}
+.tr section{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto}
+.tr img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#d3202a}
+.tr h2{padding:18px 20px 0;margin:0 0 8px}.tr p{padding:0 20px 8px}
+.tb{display:flex;align-items:center;gap:8px;padding:12px 16px 16px}.dots{display:flex;gap:6px;flex:1}
+.tb .go{background:#d3202a;color:#fff}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:#d3202a;width:22px;border-radius:4px}
 </style>
 <main class="w" id="main"></main>
 <div id="tm" hidden><div class="w"><span class="n" id="tt" role="timer"></span><button id="t30">+30 s</button><button id="tx">Passer</button></div></div>
 <dialog id="dlg"></dialog>
+<dialog id="tuto" aria-label="Prise en main"><div class="tr" id="tr"></div><div class="tb"><div class="dots" id="dots"></div><button class="txt" id="tpass">Passer</button><button class="go" id="tnext">Suivant</button></div></dialog>
+<script src="exos.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -87,41 +101,50 @@ const COL=[['#d3202a','#fff'],['#1557c0','#fff'],['#f7c600','#141414'],['#12803c
 const fr=n=>n==null?'':String(n).replace('.',','),num=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)&&v>=0?Math.round(v*100)/100:null};
 const aInstaller=navigator.standalone===false;/* vrai seulement dans Safari sur iPhone, avant l'installation */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const kgt=(k,duo)=>k==null?'sans charge notée':(duo?'2 × ':'')+fr(k)+' kg';
+const kgt=(k,duo)=>k==null?'sans charge':(duo?'2 × ':'')+fr(k)+' kg';
+/* Durées : 45 → « 45 s », 90 → « 1 min 30 », 1200 → « 20 min ». Sur un disque : 45s, 1'30, 20'. */
+const du=v=>v<60?v+'\u00a0s':Math.floor(v/60)+'\u00a0min'+(v%60?'\u00a0'+v%60:'');
+const dk=v=>v<60?v+'s':Math.floor(v/60)+"'"+(v%60?String(v%60).padStart(2,'0'):'');
+const sec=e=>e?.u==='s',val=(v,u)=>v==null?'–':u==='s'?du(v):v;
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const BASE=typeof EXOS!=='undefined'?EXOS:[],PARNOM=new Map(BASE.map(x=>[nrm(x.nom),x]));
+const MAT={B:'Barre',D:'Haltères',H:'Haltère',M:'Machine',P:'Poulie',K:'Kettlebell',E:'Élastique',C:'Poids du corps',X:'Accessoire'};
+const TYPE={p:{s:3,lo:8,hi:12,repos:120},i:{s:3,lo:10,hi:15,repos:75},t:{s:3,lo:30,hi:45,repos:45,u:'s'},c:{s:1,lo:600,hi:1200,repos:60,u:'s'}};
+const PAS={B:2.5,D:2,H:2,K:4,M:5,P:2.5,E:2.5,C:2.5,X:2.5};
+const maison=e=>{const x=PARNOM.get(nrm(e.nom));return x&&(x.m==='C'||x.m==='E')};
 const day=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 const rest=s=>s>=60?Math.floor(s/60)+'\u00a0min'+(s%60?'\u00a0'+s%60:''):s+' s';
 let tab=null,S={},D={},L={},dlgState=null,dirty=false;
 const list=()=>Object.values(S).sort((a,b)=>(a.j-b.j)||(a.o||0)-(b.o||0));
 
-/* Programme de départ : sert seulement au tout premier lancement. */
+/* Programme d'exemple : sert seulement au tout premier lancement, pour montrer l'appli.
+   Chacun le modifie ou le supprime pour créer le sien. */
+const X=(id,nom,kg,s,lo,hi,repos,alt,o={})=>({id,nom,kg,s,lo,hi,repos,alt,altKg:null,pas:2.5,duo:false,...o});
 const DEPART={
- pecs:{titre:"Pecs + triceps",j:1,o:1,ex:[
-  {"id":"dc","nom":"Développé couché","kg":80,"s":4,"lo":6,"hi":8,"repos":150,"alt":"Développé machine","altKg":null,"pas":2.5,"duo":false},
-  {"id":"dci","nom":"Développé incliné haltères","kg":27.5,"s":3,"lo":8,"hi":10,"repos":150,"alt":"Incliné guidé","altKg":null,"pas":2.5,"duo":true},
-  {"id":"fly","nom":"Fly machine","kg":95,"s":3,"lo":10,"hi":15,"repos":75,"alt":"Fly aux poulies","altKg":null,"pas":5,"duo":false},
-  {"id":"dips","nom":"Dips machine","kg":null,"s":3,"lo":8,"hi":12,"repos":75,"alt":"Développé décliné machine","altKg":null,"pas":5,"duo":false},
-  {"id":"tri","nom":"Extension triceps poulie","kg":50,"s":3,"lo":10,"hi":12,"repos":75,"alt":"Machine triceps","altKg":null,"pas":2.5,"duo":false},
-  {"id":"tricorde","nom":"Extension corde au-dessus de la tête","kg":null,"s":2,"lo":12,"hi":15,"repos":75,"alt":"Même exo avec un haltère","altKg":null,"pas":2.5,"duo":false}]},
- dos:{titre:"Dos + biceps",j:2,o:2,ex:[
-  {"id":"tv","nom":"Tirage vertical","kg":80,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Tractions élastique rouge","altKg":null,"pas":2.5,"duo":false},
-  {"id":"tpb","nom":"Tirage poulie basse","kg":73,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Tirage Panatta","altKg":40,"pas":2.5,"duo":false},
-  {"id":"row","nom":"Rowing machine, buste appuyé","kg":null,"s":3,"lo":8,"hi":12,"repos":75,"alt":"Rowing haltère","altKg":null,"pas":2.5,"duo":false},
-  {"id":"pull","nom":"Pull-over poulie","kg":null,"s":3,"lo":12,"hi":15,"repos":75,"alt":"Pull-over machine","altKg":null,"pas":2.5,"duo":false},
-  {"id":"curl","nom":"Curl haltères","kg":16,"s":3,"lo":8,"hi":10,"repos":75,"alt":"Curl poulie","altKg":null,"pas":2,"duo":true},
-  {"id":"curlm","nom":"Curl machine","kg":45,"s":2,"lo":12,"hi":15,"repos":75,"alt":"Curl pupitre","altKg":null,"pas":2.5,"duo":false}]},
- jambes:{titre:"Jambes",j:4,o:4,ex:[
-  {"id":"presse","nom":"Presse","kg":220,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Squat guidé","altKg":null,"pas":10,"duo":false},
-  {"id":"rdl","nom":"Soulevé de terre roumain","kg":70,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Version haltères","altKg":null,"pas":2.5,"duo":false},
-  {"id":"hack","nom":"Hack squat","kg":null,"s":3,"lo":8,"hi":12,"repos":75,"alt":"Fentes haltères","altKg":null,"pas":5,"duo":false},
-  {"id":"lc","nom":"Leg curl allongé","kg":45,"s":4,"lo":10,"hi":12,"repos":75,"alt":"Leg curl assis","altKg":null,"pas":2.5,"duo":false},
-  {"id":"le","nom":"Leg extension","kg":55,"s":3,"lo":12,"hi":15,"repos":75,"alt":"","altKg":null,"pas":2.5,"duo":false},
-  {"id":"mol","nom":"Mollets assis","kg":75,"s":4,"lo":10,"hi":15,"repos":75,"alt":"Mollets à la presse","altKg":null,"pas":5,"duo":false}]},
- epaules:{titre:"Épaules + bras",j:5,o:5,ex:[
-  {"id":"dev","nom":"Développé épaules machine","kg":null,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Développé haltères assis","altKg":null,"pas":2.5,"duo":false},
-  {"id":"lat","nom":"Élévations latérales","kg":8,"s":4,"lo":12,"hi":15,"repos":75,"alt":"Élévations à la poulie","altKg":null,"pas":2,"duo":true},
-  {"id":"rear","nom":"Fly arrière","kg":70,"s":4,"lo":12,"hi":15,"repos":75,"alt":"Oiseau aux poulies","altKg":null,"pas":5,"duo":false},
-  {"id":"mart","nom":"Curl marteau","kg":null,"s":3,"lo":10,"hi":12,"repos":75,"alt":"Curl corde à la poulie","altKg":null,"pas":2,"duo":true},
-  {"id":"tri2","nom":"Triceps poulie","kg":50,"s":3,"lo":10,"hi":12,"repos":75,"alt":"Machine triceps","altKg":null,"pas":2.5,"duo":false}]}};
+ haut:{titre:"Haut du corps",j:1,o:1,ex:[
+  X('dc','Développé couché',40,3,8,10,120,'Développé couché haltères'),
+  X('tv','Tirage vertical (poulie haute)',40,3,8,12,120,'Tractions avec élastique'),
+  X('dea','Développé épaules haltères assis',10,3,8,12,90,'Développé épaules machine',{duo:true,pas:2}),
+  X('row','Rowing haltère un bras',16,3,10,12,90,'Tirage horizontal (poulie basse)',{pas:2}),
+  X('lat','Élévations latérales haltères',6,3,12,15,60,'Élévations latérales poulie',{duo:true,pas:2}),
+  X('curl','Curl haltères',10,2,10,12,60,'Curl poulie basse',{duo:true,pas:2}),
+  X('tri','Extension triceps à la corde',20,2,10,12,60,'Dips entre deux bancs (ou chaises)')]},
+ bas:{titre:"Bas du corps",j:3,o:3,ex:[
+  X('presse','Presse à cuisses',80,3,10,12,120,'Squat gobelet',{pas:10}),
+  X('rdl','Soulevé de terre roumain haltères',16,3,10,12,120,'Soulevé de terre roumain',{duo:true,pas:2}),
+  X('fentes','Fentes arrière',8,2,10,12,90,'Fentes au poids du corps',{duo:true,pas:2}),
+  X('lc','Leg curl assis',25,3,12,15,75,'Leg curl allongé'),
+  X('hip','Hip thrust barre',40,3,10,12,90,'Pont fessier',{pas:5}),
+  X('mol','Mollets debout machine',40,3,12,15,60,'Mollets sur une marche (poids du corps)',{pas:5}),
+  X('planche','Gainage (planche)',null,3,30,45,45,'Gainage sur les mains',{u:'s'})]},
+ maison:{titre:"Full body maison",j:5,o:5,ex:[
+  X('pompes','Pompes',null,3,8,15,75,'Pompes sur les genoux'),
+  X('squat','Squat au poids du corps',null,3,15,20,60,'Squat sauté'),
+  X('fentesm','Fentes au poids du corps',null,3,10,12,60,'Fentes sautées'),
+  X('pont','Pont fessier',null,3,15,20,60,'Pont fessier unilatéral'),
+  X('superman','Superman',null,3,12,15,45,'Bird dog'),
+  X('glat','Gainage latéral',null,2,20,30,30,'',{u:'s'}),
+  X('mc','Mountain climbers',null,3,30,40,30,'Jumping jacks',{u:'s'})]}};
 
 /* Enregistrement : tout reste dans le téléphone (localStorage), une entrée par séance.
    carnet:seances/… = le programme, carnet:encours/… = les séries cochées, carnet:logs/… = l'historique. */
@@ -148,12 +171,12 @@ async function exporter(){
 function verifier(o){
   if(o?.app!=='carnet-muscu'||!o.seances||typeof o.seances!=='object')return null;
   const n=(v,d,a,b)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):d,kg=v=>Number.isFinite(v)&&v>=0?v:null,tx=v=>String(v??'').slice(0,200);
-  const reps=r=>(Array.isArray(r)?r:[]).slice(0,10).map(v=>Number.isFinite(v)?Math.round(n(v,0,0,999)):null);
+  const reps=r=>(Array.isArray(r)?r:[]).slice(0,10).map(v=>Number.isFinite(v)?Math.round(n(v,0,0,3600)):null);
   const map=(m,f)=>{const r={};for(const k in m||{})if(/^[\w-]{1,60}$/.test(k)&&m[k]&&typeof m[k]==='object')r[k]=f(m[k],k);return r};
   const arr=v=>(Array.isArray(v)?v:[]).filter(e=>e&&typeof e==='object');
-  const s=map(o.seances,(s,id)=>({id,titre:tx(s.titre),j:Math.round(n(s.j,1,1,7)),o:n(s.o,0,0,9e15),ex:arr(s.ex).map(e=>({id:tx(e.id),nom:tx(e.nom),kg:kg(e.kg),s:Math.round(n(e.s,3,1,10)),lo:Math.round(n(e.lo,8,1,100)),hi:Math.round(n(e.hi,12,1,100)),repos:Math.round(n(e.repos,75,1,900)),alt:tx(e.alt),altKg:kg(e.altKg),pas:n(e.pas,2.5,.1,100),duo:!!e.duo}))}));
+  const s=map(o.seances,(s,id)=>({id,titre:tx(s.titre),j:Math.round(n(s.j,1,1,7)),o:n(s.o,0,0,9e15),ex:arr(s.ex).map(e=>({id:tx(e.id),nom:tx(e.nom),kg:kg(e.kg),s:Math.round(n(e.s,3,1,10)),lo:Math.round(n(e.lo,8,1,3600)),hi:Math.round(n(e.hi,12,1,3600)),u:e.u==='s'?'s':undefined,repos:Math.round(n(e.repos,75,1,900)),alt:tx(e.alt),altKg:kg(e.altKg),pas:n(e.pas,2.5,.1,100),duo:!!e.duo}))}));
   const d=map(o.encours,x=>({debut:n(x.debut,Date.now(),0,9e15),fin:n(x.fin,Date.now(),0,9e15),reps:map(x.reps,reps),alt:Object.fromEntries(Object.entries(x.alt||{}).map(([k,v])=>[k,!!v]))}));
-  const l=map(o.logs,(l,id)=>({id,t:n(l.t,Date.now(),0,9e15),sid:tx(l.sid),titre:tx(l.titre),ex:arr(l.ex).map(e=>({id:tx(e.id),nom:tx(e.nom),alt:!!e.alt,kg:kg(e.kg),duo:!!e.duo,reps:reps(e.reps)}))}));
+  const l=map(o.logs,(l,id)=>({id,t:n(l.t,Date.now(),0,9e15),sid:tx(l.sid),titre:tx(l.titre),ex:arr(l.ex).map(e=>({id:tx(e.id),nom:tx(e.nom),alt:!!e.alt,kg:kg(e.kg),duo:!!e.duo,u:e.u==='s'?'s':undefined,reps:reps(e.reps)}))}));
   return{le:o.le,seances:s,encours:d,logs:l}}
 function restaurer(o){const old=[];for(let i=0;i<LS.length;i++)if(LS.key(i).startsWith(K))old.push([LS.key(i),LS.getItem(LS.key(i))]);
   try{old.forEach(([k])=>LS.removeItem(k));for(const c of['seances','encours','logs'])for(const id in o[c])LS.setItem(K+c+'/'+id,JSON.stringify(o[c][id]))}
@@ -161,7 +184,7 @@ function restaurer(o){const old=[];for(let i=0;i<LS.length;i++)if(LS.key(i).star
   load();tab=pick();return true}
 function sauvegarde(){dlgState=null;const j=jours(),n=logs().length;
   dlg.innerHTML=`<h2>Sauvegarde</h2><p>${j==null?'Tu n’as pas encore fait de sauvegarde.':'Dernière sauvegarde : '+(j<1?'aujourd’hui':j<2?'hier':'il y a '+j+' jours')+'.'}</p><p class="mut">Le fichier contient ton programme et ton historique. Range-le dans Fichiers ou envoie-le-toi. Si tu supprimes l’appli, c’est lui qui te rend tes données.</p>
-  <div class="col"><button class="go" data-a="exp">Sauvegarder maintenant</button><button data-a="imp">Restaurer une sauvegarde</button><button class="txt" data-a="x">Fermer</button></div><input type="file" id="fic" accept=".json,application/json" hidden>`;
+  <div class="col"><button class="go" data-a="exp">Sauvegarder maintenant</button><button data-a="imp">Restaurer une sauvegarde</button><button data-a="tuto">Revoir le tuto</button><button class="txt" data-a="x">Fermer</button></div><input type="file" id="fic" accept=".json,application/json" hidden>`;
   $('fic').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;let o=null;try{o=verifier(JSON.parse(await f.text()))}catch(x){}
     if(!o){dlg.innerHTML='<h2>Fichier non reconnu</h2><p>Ce fichier n’est pas une sauvegarde du carnet. Rien n’a été changé.</p><div class="col"><button data-a="bk">Choisir un autre fichier</button><button class="txt" data-a="x">Fermer</button></div>';return}
     const m=Object.keys(o.logs).length;
@@ -177,12 +200,15 @@ const logs=()=>Object.values(L).sort((a,b)=>b.t-a.t);
 function last(e){const a=isAlt(e);for(const l of logs())for(const x of l.ex)if(x.id===e.id&&!!x.alt===a)return{...x,t:l.t}}
 const full=(e,r)=>r&&Array.from({length:e.s},(_,i)=>r[i]).every(v=>v>=e.hi);
 
-function card(e){const a=isAlt(e),r=D[tab]?.reps?.[e.id]||[],k=e[key(e)],l=last(e),duo=a?false:e.duo,i=esc(e.id);
-return `<article><div class="r hd"><div><h2>${esc(a?e.alt:e.nom)}</h2><p class="mut">${e.s} séries de ${e.lo===e.hi?e.hi:e.lo+' à '+e.hi} reps, repos ${rest(e.repos)}</p></div><button class="txt" data-a="edit" data-e="${i}" id="m-${i}" aria-label="Modifier ${esc(e.nom)}">Modifier</button></div>
-<div class="kg"><button data-a="kg" data-d="-1" data-e="${i}" id="d-${i}" aria-label="Baisser la charge">−</button><label>${duo?'<span class="n" style="font-size:24px">2 ×</span>':''}<input id="k-${i}" data-e="${i}" inputmode="decimal" autocomplete="off" aria-label="Charge en kg" placeholder="à trouver" value="${fr(k)}"><span>kg</span></label><button data-a="kg" data-d="1" data-e="${i}" id="u-${i}" aria-label="Monter la charge">+</button></div>
-<div class="r">${Array.from({length:e.s},(_,n)=>`<button class="pl ${r[n]!=null?'on':''}" id="s-${i}-${n}" data-a="set" data-n="${n}" data-e="${i}" aria-label="Série ${n+1}${r[n]!=null?', '+r[n]+' reps':', à faire'}">${r[n]??e.hi}</button>`).join('')}</div>
-${full(e,r)?`<p class="up">Toutes les séries à ${e.hi} : tu peux monter la prochaine fois.</p>`:''}
-<div class="r last">${l?`<span class="mut" style="flex:1">Dernière fois : ${kgt(l.kg,l.duo)}, ${l.reps.map(v=>v??'–').join(' / ')}</span>`:'<span style="flex:1"></span>'}${e.alt?`<button data-a="alt" data-e="${i}" id="a-${i}">${a?'Revenir à l’exo prévu':'Machine prise ?'}</button>`:''}</div></article>`}
+/* Pas d'un appui sur un disque déjà coché : 1 rep, 5 s, ou 1 min pour le cardio. */
+const pasDisque=e=>sec(e)?(e.hi>=300?60:5):1,plancher=e=>sec(e)?Math.max(pasDisque(e),e.lo-6*pasDisque(e)):Math.max(1,e.lo-4);
+function card(e){const a=isAlt(e),r=D[tab]?.reps?.[e.id]||[],k=e[key(e)],l=last(e),duo=a?false:e.duo,i=esc(e.id),s=sec(e),pdc=k==null&&maison(a?{nom:e.alt}:e);
+const plage=s?(e.lo===e.hi?du(e.hi):du(e.lo)+' à '+du(e.hi)):(e.lo===e.hi?e.hi:e.lo+' à '+e.hi)+' reps';
+return `<article><div class="r hd"><div><h2>${esc(a?e.alt:e.nom)}</h2><p class="mut">${e.s} ${e.s>1?'séries':'série'} de ${plage}, repos ${rest(e.repos)}${pdc?', poids du corps':''}</p></div><button class="txt" data-a="edit" data-e="${i}" id="m-${i}" aria-label="Modifier ${esc(e.nom)}">Modifier</button></div>
+<div class="kg"><button data-a="kg" data-d="-1" data-e="${i}" id="d-${i}" aria-label="Baisser la charge">−</button><label>${duo?'<span class="n" style="font-size:24px">2 ×</span>':''}<input id="k-${i}" data-e="${i}" inputmode="decimal" autocomplete="off" aria-label="Charge en kg" placeholder="${pdc?'–':'à trouver'}" value="${fr(k)}"><span>kg</span></label><button data-a="kg" data-d="1" data-e="${i}" id="u-${i}" aria-label="Monter la charge">+</button></div>
+<div class="r">${Array.from({length:e.s},(_,n)=>`<button class="pl ${r[n]!=null?'on':''}" id="s-${i}-${n}" data-a="set" data-n="${n}" data-e="${i}" aria-label="Série ${n+1}${r[n]!=null?', '+(s?du(r[n]):r[n]+' reps'):', à faire'}">${s?dk(r[n]??e.hi):r[n]??e.hi}</button>`).join('')}</div>
+${full(e,r)?`<p class="up">Toutes les séries à ${s?du(e.hi):e.hi} : tu peux monter la prochaine fois.</p>`:''}
+<div class="r last">${l?`<span class="mut" style="flex:1">Dernière fois : ${l.kg==null&&maison(l)?'poids du corps':kgt(l.kg,l.duo)}, ${l.reps.map(v=>val(v,l.u)).join(' / ')}</span>`:'<span style="flex:1"></span>'}${e.alt?`<button data-a="alt" data-e="${i}" id="a-${i}">${a?'Revenir à l’exo prévu':maison(e)?'Variante ?':'Machine prise ?'}</button>`:''}</div></article>`}
 
 function render(){
   const ae=document.activeElement;if(ae?.matches?.('#main input')){dirty=true;return}
@@ -193,11 +219,11 @@ function render(){
   $('nav').innerHTML=ls.map(s=>`<button id="t-${esc(s.id)}" data-t="${esc(s.id)}" aria-label="${J[s.j]}, ${esc(s.titre)}" aria-current="${s.id===tab}">${J[s.j].slice(0,3)}</button>`).join('')+`<button id="t-histo" data-t="histo" aria-current="${H}">Historique</button>`;
   $('eds').hidden=!H&&i<0;$('eds').textContent=H?'Sauvegarde':'Modifier';document.querySelector('meta[name=theme-color]').content=c[0];
   if(H){$('title').textContent='Historique';const g=logs();$('sub').textContent=g.length?g.length+(g.length>1?' séances enregistrées':' séance enregistrée'):'';
-    $('main').innerHTML=g.length?g.map(l=>`<section class="log"><div class="r hd"><div><h2>${esc(l.titre)}</h2><p class="mut">${day(l.t)}</p></div><button class="txt" data-a="dellog" data-e="${esc(l.id)}">Supprimer</button></div><ul>${l.ex.map(x=>`<li><span>${esc(x.nom)}</span><span>${kgt(x.kg,x.duo)}<br><span class="mut">${x.reps.map(v=>v??'–').join(' / ')}</span></span></li>`).join('')}</ul></section>`).join(''):'<div class="end"><h2>Rien ici pour l’instant</h2><p>Termine une première séance et elle apparaîtra ici, avec tes charges et tes reps.</p></div>'}
+    $('main').innerHTML=g.length?g.map(l=>`<section class="log"><div class="r hd"><div><h2>${esc(l.titre)}</h2><p class="mut">${day(l.t)}</p></div><button class="txt" data-a="dellog" data-e="${esc(l.id)}">Supprimer</button></div><ul>${l.ex.map(x=>`<li><span>${esc(x.nom)}</span><span>${x.kg==null&&maison(x)?'poids du corps':kgt(x.kg,x.duo)}<br><span class="mut">${x.reps.map(v=>val(v,x.u)).join(' / ')}</span></span></li>`).join('')}</ul></section>`).join(''):'<div class="end"><h2>Rien ici pour l’instant</h2><p>Termine une première séance et elle apparaîtra ici, avec tes charges et tes reps.</p></div>'}
   else if(i<0){$('title').textContent='Mon carnet';$('sub').textContent='Aucune séance pour le moment';$('main').innerHTML='<div class="end"><button class="go" data-a="adds">Créer une séance</button></div>'}
   else{const s=cur(),d=D[tab];let n=0,m=0;s.ex.forEach(e=>{m+=e.s;n+=(d?.reps?.[e.id]||[]).slice(0,e.s).filter(v=>v!=null).length});
     $('title').textContent=s.titre;$('sub').textContent=n?`${n} séries sur ${m}${new Date(d.debut).toDateString()!==new Date().toDateString()?', commencée '+day(d.debut):''}`:`${s.ex.length} exos, ${m} séries`;
-    $('main').innerHTML=(aInstaller?'<p class="tip"><b>Installe-la avant de t’en servir :</b> dans Safari, touche Partager, puis « Sur l’écran d’accueil ». L’appli installée garde ses propres données, séparées de cette page.</p>':'')+`<p style="padding-top:16px" class="mut">Touche un disque quand la série est faite. Touche encore pour enlever une rep.</p>`+s.ex.map(card).join('')+`<div class="end"><button data-a="adde">Ajouter un exo</button><button class="go" data-a="fin" ${n?'':'disabled'}>Terminer la séance</button>${n?'<button class="txt" data-a="raz">Effacer les séries cochées</button>':''}</div>`}
+    $('main').innerHTML=(aInstaller?'<p class="tip"><b>Installe-la avant de t’en servir :</b> dans Safari, touche Partager, puis « Sur l’écran d’accueil ». L’appli installée garde ses propres données, séparées de cette page.</p>':'')+`<p style="padding-top:16px" class="mut">Touche un disque quand la série est faite. Touche encore pour en enlever un peu.</p>`+s.ex.map(card).join('')+`<div class="end"><button data-a="adde">Ajouter un exo</button><button class="go" data-a="fin" ${n?'':'disabled'}>Terminer la séance</button>${n?'<button class="txt" data-a="raz">Effacer les séries cochées</button>':''}</div>`}
   if(f&&$(f)&&document.activeElement!==$(f))$(f).focus({preventScroll:true});
 }
 function pick(){const ls=list(),d=new Date().getDay()||7;return (ls.find(s=>D[s.id]&&new Date(D[s.id].debut).toDateString()===new Date().toDateString())||ls.find(s=>s.j>=d)||ls[0])?.id??null}
@@ -219,15 +245,52 @@ const dlg=$('dlg'),close=()=>{dlgState=null;dlg.close()};dlg.addEventListener('c
 const inp=(id,l,v,x='')=>`<label>${l}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`,D1='inputmode="decimal"',N1='inputmode="numeric"';
 function open(kind,id,vals){dlgState={kind,id,tab};let h='';
   if(kind==='exo'){const e=id?exo(id):{nom:'',kg:null,s:3,lo:10,hi:12,repos:75,pas:2.5,alt:'',altKg:null},ix=id?cur().ex.indexOf(e):-1;
-    h=`<h2>${id?'Modifier l’exo':'Nouvel exo'}</h2><form id="fe"><div class="f">${inp('f-nom','Nom de l’exo',e.nom,'required')}</div>${inp('f-kg','Charge (kg)',fr(e.kg),D1)}${inp('f-pas','Monter de (kg)',fr(e.pas),D1)}<label class="f ck"><input type="checkbox" id="f-duo" ${e.duo?'checked':''}>Une charge dans chaque main (2 ×)</label>${inp('f-s','Séries',e.s,N1)}${inp('f-repos','Repos (secondes)',e.repos,N1)}${inp('f-lo','Reps minimum',e.lo,N1)}${inp('f-hi','Reps maximum',e.hi,N1)}${inp('f-alt','Si la machine est prise',e.alt||'')}${inp('f-ak','Charge du remplaçant',fr(e.altKg),D1)}
+    h=`<h2>${id?'Modifier l’exo':'Nouvel exo'}</h2><form id="fe"><div class="f">${inp('f-nom','Nom de l’exo',e.nom,'required placeholder="Tape le début : pompes, squat, curl…"')}</div><p id="f-note" class="mut" hidden></p>${inp('f-kg','Charge (kg)',fr(e.kg),D1)}${inp('f-pas','Monter de (kg)',fr(e.pas),D1)}<label class="f ck"><input type="checkbox" id="f-duo" ${e.duo?'checked':''}>Une charge dans chaque main (2 ×)</label>${inp('f-s','Séries',e.s,N1)}${inp('f-repos','Repos (secondes)',e.repos,N1)}<label class="f">Compter en<select id="f-u"><option value="">Répétitions</option><option value="s" ${sec(e)?'selected':''}>Secondes (gainage, cardio…)</option></select></label>${inp('f-lo','Reps minimum',e.lo,N1)}${inp('f-hi','Reps maximum',e.hi,N1)}${inp('f-alt','Remplaçant (machine prise, variante)',e.alt||'')}${inp('f-ak','Charge du remplaçant',fr(e.altKg),D1)}
     <button class="f go">Enregistrer</button>${id?`<button type="button" data-a="mv" data-d="-1" ${ix<1?'disabled':''}>Monter dans la liste</button><button type="button" data-a="mv" data-d="1" ${ix>cur().ex.length-2?'disabled':''}>Descendre</button><button type="button" class="txt" data-a="dele">Supprimer l’exo</button>`:'<span></span>'}<button type="button" class="txt" data-a="x">Annuler</button></form>`}
   if(kind==='sea'){const s=id?S[id]:{titre:'',j:new Date().getDay()||7};
     h=`<h2>${id?'Modifier la séance':'Nouvelle séance'}</h2><form id="fs"><div class="f">${inp('f-titre','Nom de la séance',s.titre,'required')}</div><label class="f">Jour<select id="f-j">${J.slice(1).map((n,i)=>`<option value="${i+1}" ${s.j===i+1?'selected':''}>${n}</option>`).join('')}</select></label><button class="f go">Enregistrer</button>${id?'<button type="button" class="f" data-a="adds">Créer une autre séance</button><button type="button" class="txt" data-a="dels">Supprimer la séance</button>':'<span></span>'}<button type="button" class="txt" data-a="x">Annuler</button></form>`}
   dlg.innerHTML=h;for(const k in vals||{}){const x=$(k);if(x)x.type==='checkbox'?x.checked=vals[k]:x.value=vals[k]}
+  if(kind==='exo'){unite();$('f-u').onchange=unite;complete($('f-nom'),!id);complete($('f-alt'),false)}
   if(!dlg.open)dlg.showModal()}
+/* Les libellés min et max suivent l'unité choisie. */
+function unite(){const s=$('f-u').value==='s';$('f-lo').previousSibling.textContent=s?'Durée minimum (s)':'Reps minimum';$('f-hi').previousSibling.textContent=s?'Durée maximum (s)':'Reps maximum'}
+
+/* Autocomplétion du nom : d'abord les exos déjà dans tes séances, puis la base (exos.js).
+   On peut toujours écrire un nom qui n'est dans aucune liste. */
+function mesExos(){const m=new Map();for(const s of list())for(const e of s.ex){const k=nrm(e.nom);if(k&&!m.has(k))m.set(k,{nom:e.nom,e,seance:s.titre})}return m}
+function chercher(q){q=nrm(q);if(q.length<2)return[];const mots=q.split(' '),mien=mesExos(),vus=new Set(),res=[];
+  const note=(nom)=>{const n=nrm(nom);if(!mots.every(w=>n.includes(w)))return -1;return n.startsWith(q)?0:n.split(' ').some(w=>w.startsWith(mots[0]))?1:2};
+  for(const [k,x] of mien){const sc=note(x.nom);if(sc>=0){vus.add(k);res.push({nom:x.nom,sc:sc-.5,sub:'Dans ta séance '+x.seance})}}
+  for(const x of BASE){const k=nrm(x.nom);if(vus.has(k))continue;const sc=note(x.nom);if(sc>=0)res.push({nom:x.nom,sc,sub:x.groupe+' · '+MAT[x.m]})}
+  return res.sort((a,b)=>a.sc-b.sc||a.nom.length-b.nom.length).slice(0,8)}
+function complete(input,remplir){const box=document.createElement('div'),lid=input.id+'-l';let items=[],act=-1;
+  box.className='acl';box.id=lid;box.setAttribute('role','listbox');box.hidden=true;input.closest('label').after(box);
+  input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-controls',lid);input.setAttribute('aria-expanded','false');
+  const voir=()=>{items=chercher(input.value);act=-1;box.hidden=!items.length;input.setAttribute('aria-expanded',String(!!items.length));input.removeAttribute('aria-activedescendant');
+    box.innerHTML=items.map((x,i)=>`<button type="button" role="option" id="${lid}-${i}" data-i="${i}" aria-selected="false"><b>${esc(x.nom)}</b><small>${esc(x.sub)}</small></button>`).join('')};
+  const cacher=()=>{box.hidden=true;input.setAttribute('aria-expanded','false')};
+  const choisir=i=>{input.value=items[i].nom;cacher();if(remplir)preremplir(items[i].nom)};
+  const marquer=()=>{[...box.children].forEach((b,i)=>b.setAttribute('aria-selected',String(i===act)));if(act>=0){input.setAttribute('aria-activedescendant',lid+'-'+act);box.children[act].scrollIntoView({block:'nearest'})}};
+  input.addEventListener('input',voir);input.addEventListener('blur',()=>setTimeout(cacher,150));
+  input.addEventListener('keydown',ev=>{if(box.hidden)return;
+    if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();act=(act+(ev.key==='ArrowDown'?1:-1)+items.length)%items.length;marquer()}
+    else if(ev.key==='Enter'&&act>=0){ev.preventDefault();choisir(act)}
+    else if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();cacher()}});
+  box.addEventListener('pointerdown',ev=>ev.preventDefault());
+  box.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(b)choisir(+b.dataset.i)})}
+/* Nouvel exo : on reprend les réglages du même exo dans une autre séance, sinon ceux proposés par la base. */
+function preremplir(nom){const k=nrm(nom),m=mesExos().get(k),x=PARNOM.get(k),set=(i,v)=>{const el=$(i);if(el)el.type==='checkbox'?el.checked=!!v:el.value=v??''};
+  let r,txt;
+  if(m){r=m.e;txt='Réglages repris de ta séance '+m.seance+'.'}
+  else if(x){const t=TYPE[x.t]||TYPE.i;r={...t,kg:null,pas:PAS[x.m]||2.5,duo:x.m==='D',alt:'',altKg:null};txt='Réglages proposés pour cet exo. Change-les si besoin.'}
+  else return;
+  set('f-kg',fr(r.kg));set('f-pas',fr(r.pas));set('f-duo',r.duo);set('f-s',r.s);set('f-repos',r.repos);set('f-u',r.u==='s'?'s':'');set('f-lo',r.lo);set('f-hi',r.hi);
+  if(m){set('f-alt',r.alt||'');set('f-ak',fr(r.altKg))}
+  unite();const n=$('f-note');n.textContent=txt;n.hidden=false}
 dlg.addEventListener('submit',ev=>{ev.preventDefault();const g=i=>$(i).value.trim(),int=(i,d,mx)=>Math.min(mx,Math.max(1,Math.round(num(g(i))??d)));
   if(ev.target.id==='fe'){const e=dlgState.id?exo(dlgState.id):{id:uid()};if(!g('f-nom'))return;
-    Object.assign(e,{nom:g('f-nom'),kg:num(g('f-kg')),pas:num(g('f-pas'))||2.5,duo:$('f-duo').checked,s:int('f-s',3,10),repos:int('f-repos',75,900),lo:int('f-lo',8,100),hi:int('f-hi',12,100),alt:g('f-alt'),altKg:num(g('f-ak'))});
+    const u=$('f-u').value==='s'?'s':undefined,mx=u?3600:100;
+    Object.assign(e,{nom:g('f-nom'),kg:num(g('f-kg')),pas:num(g('f-pas'))||2.5,duo:$('f-duo').checked,s:int('f-s',3,10),repos:int('f-repos',75,900),u,lo:int('f-lo',8,mx),hi:int('f-hi',12,mx),alt:g('f-alt'),altKg:num(g('f-ak'))});if(!u)delete e.u;
     if(e.lo>e.hi)[e.lo,e.hi]=[e.hi,e.lo];if(!dlgState.id)cur().ex.push(e);putS()}
   else{if(!g('f-titre'))return;const id=dlgState.id||uid(),s=S[id]??={id,ex:[],o:Date.now()};s.titre=g('f-titre');s.j=+$('f-j').value;tab=id;putS()}
   close();render()});
@@ -238,10 +301,11 @@ document.addEventListener('click',ev=>{
   const t=ev.target.closest('[data-t]');if(t){tab=t.dataset.t;render();scrollTo(0,0);return}
   const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.e;b.dataset.l??=b.textContent;
   if(a==='x')return close();
+  if(a==='tuto'){close();return tuto()}
   if(a==='bk')return sauvegarde();if(a==='imp')return $('fic').click();
   if(a==='exp')return void exporter().then(ok=>{if(ok)close()});
   if(a==='set'){const e=exo(id),d=draft(),r=d.reps[id]=Array.from({length:e.s},(_,i)=>d.reps[id]?.[i]??null),n=+b.dataset.n,v=r[n];
-    r[n]=v==null?e.hi:v>Math.max(1,e.lo-4)?v-1:null;d.fin=Date.now();putD();if(v==null)start(e.repos);render()}
+    const st=pasDisque(e);r[n]=v==null?e.hi:v-st>=plancher(e)?v-st:null;d.fin=Date.now();putD();if(v==null)start(e.repos);render()}
   if(a==='kg'){const e=exo(id),k=key(e);e[k]=Math.max(0,Math.round(((e[k]??0)+b.dataset.d*(e.pas||2.5))*100)/100);putS();render()}
   if(a==='alt'){const d=draft();d.alt[id]=!d.alt[id];putD();render()}
   if(a==='edit')open('exo',id);if(a==='adde')open('exo');if(a==='adds')open('sea');
@@ -251,9 +315,9 @@ document.addEventListener('click',ev=>{
   if(a==='raz'&&sure(b)){delete D[tab];putD();stop();render()}
   if(a==='dellog'&&sure(b)){delete L[id];save('logs/'+id,null);render()}
   if(a==='fin'){const s=cur(),d=D[tab],lid=uid(),up=[];
-    const ex=s.ex.filter(e=>d.reps[e.id]?.some(v=>v!=null)).map(e=>{const al=isAlt(e),k=e[key(e)],r=Array.from({length:e.s},(_,i)=>d.reps[e.id][i]??null);if(full(e,r)&&k!=null)up.push({e,k:key(e),nom:al?e.alt:e.nom,v:k});return{id:e.id,nom:al?e.alt:e.nom,alt:al,kg:k??null,duo:!al&&!!e.duo,reps:r}});
+    const ex=s.ex.filter(e=>d.reps[e.id]?.some(v=>v!=null)).map(e=>{const al=isAlt(e),k=e[key(e)],r=Array.from({length:e.s},(_,i)=>d.reps[e.id][i]??null);if(full(e,r)&&k!=null)up.push({e,k:key(e),nom:al?e.alt:e.nom,v:k});return{id:e.id,nom:al?e.alt:e.nom,alt:al,kg:k??null,duo:!al&&!!e.duo,...(sec(e)?{u:'s'}:{}),reps:r}});
     L[lid]={id:lid,t:d.fin,sid:tab,titre:s.titre,ex};save('logs/'+lid,L[lid]);delete D[tab];putD();stop();render();scrollTo(0,0);
-    dlg.innerHTML=`<h2>Séance enregistrée</h2>${up.length?'<p>Tu as fait le maximum de reps partout sur ces exos. Tu montes pour la prochaine fois ?</p>'+up.map((u,i)=>`<div class="sug"><span>${esc(u.nom)}<br><b>${fr(u.v)} → ${fr(Math.round((u.v+(u.e.pas||2.5))*100)/100)} kg</b></span><button data-up="${i}">Monter</button></div>`).join(''):'<p>Garde les mêmes charges la prochaine fois et essaie de gagner une rep quelque part.</p>'}${jours()==null||jours()>=14?'<p class="mut" style="margin-top:16px">Pense à faire une sauvegarde, '+(jours()==null?'tu n’en as pas encore.':'la dernière date d’il y a '+jours()+' jours.')+'</p>':''}<div class="col"><button class="go" data-a="x">Fermer</button><button data-a="bk">Sauvegarde</button></div>`;
+    dlg.innerHTML=`<h2>Séance enregistrée</h2>${up.length?'<p>Tu as fait le maximum partout sur ces exos. Tu montes la charge pour la prochaine fois ?</p>'+up.map((u,i)=>`<div class="sug"><span>${esc(u.nom)}<br><b>${fr(u.v)} → ${fr(Math.round((u.v+(u.e.pas||2.5))*100)/100)} kg</b></span><button data-up="${i}">Monter</button></div>`).join(''):'<p>Garde les mêmes charges la prochaine fois et essaie de gagner une rep, ou quelques secondes, quelque part.</p>'}${jours()==null||jours()>=14?'<p class="mut" style="margin-top:16px">Pense à faire une sauvegarde, '+(jours()==null?'tu n’en as pas encore.':'la dernière date d’il y a '+jours()+' jours.')+'</p>':''}<div class="col"><button class="go" data-a="x">Fermer</button><button data-a="bk">Sauvegarde</button></div>`;
     dlg.querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>{const u=up[x.dataset.up],q=S[s.id],e=q?.ex.find(y=>y.id===u.e.id);if(!e)return;e[u.k]=Math.round((u.v+(e.pas||2.5))*100)/100;save('seances/'+s.id,q);x.disabled=true;x.textContent='C’est noté';render()});dlg.showModal()}
 });
 $('eds').onclick=()=>tab==='histo'?sauvegarde():open('sea',tab);
@@ -262,10 +326,29 @@ $('main').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches
 /* Laisse passer l’appui en cours avant de redessiner. */
 $('main').addEventListener('focusout',()=>setTimeout(()=>dirty&&render(),250));
 
+/* Tuto : quelques écrans au premier lancement, à revoir depuis Historique > Sauvegarde. */
+const TUTO=[
+ ['Bienvenue dans ton carnet','Tes séances, tes charges et ton repos au même endroit. Le programme affiché est un exemple : garde-le, modifie-le ou crée le tien.'],
+ ['Valide tes séries','Touche un disque quand ta série est faite : le minuteur de repos démarre tout seul. Tu en as fait moins ? Touche encore le disque pour en enlever.'],
+ ['Règle chaque exo','Touche Modifier à côté d’un exo pour changer la charge, le nombre de séries, les répétitions (ou les secondes) et le temps de repos.'],
+ ['Ajoute tes exos','En bas de chaque séance, touche Ajouter un exo. Tape le début du nom : près de 300 exos te sont proposés, en salle ou à la maison. Pas dans la liste ? Écris le tien.'],
+ ['Crée tes séances','Touche Modifier tout en haut pour renommer la séance, changer son jour ou en créer une nouvelle. Les onglets passent d’une séance à l’autre.'],
+ ['Suis tes progrès','Termine ta séance pour la garder dans l’historique. Pense à sauvegarder de temps en temps : tes données restent seulement dans ton téléphone.']];
+const T=$('tuto'),TR=$('tr');let ti=0;
+function tuto(){TR.innerHTML=TUTO.map(([t,p],i)=>`<section aria-label="${i+1} sur ${TUTO.length}"><img src="tuto/${i+1}.jpg" alt="" width="780" height="585"><h2>${t}</h2><p>${p}</p></section>`).join('');
+  $('dots').innerHTML=TUTO.map(()=>'<i></i>').join('');ti=0;maj();if(!T.open)T.showModal();TR.scrollLeft=0}
+function maj(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===ti));const der=ti===TUTO.length-1;$('tnext').textContent=der?'C’est parti':'Suivant';$('tpass').style.visibility=der?'hidden':''}
+const aller=i=>{ti=Math.max(0,Math.min(TUTO.length-1,i));TR.scrollTo({left:ti*TR.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});maj()};
+TR.addEventListener('scroll',()=>{const i=Math.round(TR.scrollLeft/TR.clientWidth);if(i!==ti){ti=i;maj()}},{passive:true});
+$('tnext').onclick=()=>ti<TUTO.length-1?aller(ti+1):T.close();$('tpass').onclick=()=>T.close();
+T.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')aller(ti+1);if(ev.key==='ArrowLeft')aller(ti-1)});
+T.addEventListener('close',()=>reglage('tuto',1));
+
 /* Démarrage */
 load();
 if(!reglage('pret')){if(!Object.keys(S).length)for(const id in DEPART){S[id]={id,...DEPART[id]};save('seances/'+id,S[id])}reglage('pret',1)}
 tab=pick();render();
+if(!aInstaller&&!reglage('tuto'))tuto();
 const fin=+reglage('minuteur');if(fin>Date.now()){end=fin;$('tm').hidden=false;tick();veille(true)}
 navigator.storage?.persist?.();
 

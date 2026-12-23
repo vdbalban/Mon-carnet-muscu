@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banniere.png" alt="Mon carnet muscu : tes séances, tes charges et ton repos dans la poche" width="100%">
+  <img src="images/banniere.png" alt="Mon carnet muscu : ton carnet de séances, en salle ou à la maison" width="100%">
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 
 <p align="center">
   <b>Un carnet de musculation pour ton téléphone, simple, gratuit et sans pub.</b><br>
-  Tu valides tes séries d'un geste, le minuteur gère ton repos, et tout reste dans ton téléphone.
+  En salle ou à la maison : tu valides tes séries d'un geste, le minuteur gère ton repos, et tout reste dans ton téléphone.
 </p>
 
 <p align="center">
@@ -20,9 +20,10 @@
 
 <p align="center">
   <a href="#-installer-lappli">Installer</a> ·
+  <a href="#-le-tuto-au-premier-lancement">Tuto</a> ·
   <a href="#-pendant-ta-séance">Pendant ta séance</a> ·
   <a href="#-personnaliser-ton-programme">Personnaliser</a> ·
-  <a href="#-historique-et-sauvegarde">Historique et sauvegarde</a> ·
+  <a href="#-historique-et-sauvegarde">Historique</a> ·
   <a href="#-questions-fréquentes">FAQ</a>
 </p>
 
@@ -34,11 +35,13 @@
 |---|---|
 | 🔴 **Un disque par série** | Tu touches le disque quand la série est faite. C'est tout. |
 | ⏱️ **Minuteur de repos** | Il se lance tout seul après chaque série et bipe à la fin. |
-| 🏋️ **Charges sous la main** | Boutons − et +, ou tu tapes le chiffre directement. |
+| 🔎 **Près de 300 exos proposés** | Tape le début du nom, l'appli te suggère la suite. En salle comme à la maison. |
+| 🏠 **Salle ou maison** | Exos à la machine, aux haltères, à l'élastique ou au poids du corps. |
+| ⏳ **Répétitions ou secondes** | Gainage, chaise, cardio : les exos chronométrés se comptent en secondes. |
 | 🔁 **« Machine prise ? »** | Un bouton affiche l'exercice de remplacement, avec sa propre charge. |
-| 📈 **Progression guidée** | Max de reps partout ? L'appli te propose de monter la charge. |
+| 📈 **Progression guidée** | Max partout ? L'appli te propose de monter la charge. |
 | 📅 **Historique** | Chaque séance terminée est gardée, avec tes charges et tes reps. |
-| ✏️ **100 % modifiable** | Tes séances, tes exos, tes jours, tes temps de repos. |
+| 👋 **Tuto intégré** | Quelques écrans au premier lancement pour tout comprendre. |
 | ✈️ **Marche sans réseau** | Une fois installée, elle s'ouvre même en mode avion. |
 | 🔒 **Privée** | Pas de compte, pas de serveur, pas de pub. Tes données restent chez toi. |
 
@@ -74,8 +77,19 @@ Pas besoin de l'App Store ni du Play Store : l'appli s'installe depuis le naviga
 > [!IMPORTANT]
 > Une fois installée, utilise **toujours l'icône**, pas le lien dans le navigateur. Les deux ont chacun leurs propres données.
 
+---
+
+## 👋 Le tuto au premier lancement
+
+À la première ouverture, quelques écrans te montrent l'essentiel : valider une série, régler un exo, en ajouter un, créer une séance et sauvegarder. Tu peux le passer, et le revoir quand tu veux depuis **Historique > Sauvegarde > Revoir le tuto**.
+
+<p align="center">
+  <img src="images/tuto-1.png" alt="Premier écran du tuto" width="260">
+  <img src="images/tuto-4.png" alt="Écran du tuto sur l'ajout d'exos" width="260">
+</p>
+
 > [!NOTE]
-> Au premier lancement, l'appli contient un programme sur 4 jours avec les charges de son créateur. **Adapte les charges à ton niveau** avant ta première séance (voir [Personnaliser ton programme](#-personnaliser-ton-programme)).
+> L'appli démarre avec un **programme d'exemple** sur 3 jours : *Haut du corps* (salle), *Bas du corps* (salle) et *Full body maison* (sans matériel). Garde-le, adapte les charges à ton niveau, ou supprime-le pour créer le tien.
 
 ---
 
@@ -88,7 +102,7 @@ L'appli ouvre directement la séance du jour. Chaque séance a sa couleur, comme
 <td width="300"><img src="images/seance.png" alt="Écran de séance avec les boutons numérotés" width="280"></td>
 <td>
 
-**1. Valider une série** : touche le disque. Il devient coloré et affiche le nombre de reps. Tu en as fait moins ? Touche encore : chaque appui enlève une rep.
+**1. Valider une série** : touche le disque. Il devient coloré et affiche le nombre de reps. Tu en as fait moins ? Touche encore : chaque appui en enlève une.
 
 **2. Changer la charge** : avec **−** et **+**, ou touche le chiffre pour le taper. « 2 × » veut dire une charge dans chaque main (haltères).
 
@@ -97,6 +111,25 @@ L'appli ouvre directement la séance du jour. Chaque séance a sa couleur, comme
 **4. Minuteur de repos** : il démarre tout seul. **+30 s** pour souffler un peu plus, **Passer** pour l'arrêter. À la fin, il bipe et affiche *« C'est reparti »*.
 
 Sous chaque exo, tu vois aussi **ce que tu as fait la dernière fois**.
+
+</td>
+</tr>
+</table>
+
+### Exos en secondes et au poids du corps
+
+<table>
+<tr>
+<td width="300"><img src="images/secondes.png" alt="Exercice compté en secondes, à la maison" width="280"></td>
+<td>
+
+Pour le gainage, la chaise, les mountain climbers ou le cardio, l'exo se compte **en secondes**.
+
+**1.** Le disque affiche la durée, par exemple **40s**. Chaque nouvel appui enlève 5 secondes (1 minute pour le cardio).
+
+**2.** Pour les exos à la maison, le bouton devient **« Variante ? »** : une version plus facile ou plus dure de l'exo.
+
+Au poids du corps, la charge reste vide (–). Tu peux quand même noter un lest si tu en mets un.
 
 </td>
 </tr>
@@ -138,7 +171,7 @@ En bas de la séance :
 </td>
 <td>
 
-Si tu as fait le max de reps partout sur un exo :
+Si tu as fait le max partout sur un exo :
 
 **1. Monter** : la charge augmente pour la prochaine fois.
 
@@ -154,6 +187,34 @@ Si tu as fait le max de reps partout sur un exo :
 ---
 
 ## ✏️ Personnaliser ton programme
+
+### Ajouter un exo, avec les suggestions
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="images/autocompletion.png" alt="Suggestions d'exercices pendant la saisie" width="280"></td>
+<td align="center" width="50%"><img src="images/preremplissage.png" alt="Réglages pré-remplis après le choix d'un exo" width="280"></td>
+</tr>
+<tr>
+<td>
+
+**1.** Touche **Ajouter un exo** en bas d'une séance, puis tape le début du nom. Les accents ne comptent pas : « elevation » trouve « Élévations latérales ».
+
+**2.** L'appli te propose les exos qui correspondent : d'abord ceux de tes séances, puis sa base de près de 300 exos, avec le muscle et le matériel.
+
+</td>
+<td>
+
+**1.** Quand tu choisis un exo, l'appli **pré-remplit les réglages** : ceux de tes autres séances si tu le fais déjà, sinon des réglages conseillés.
+
+**2.** Séries, reps (ou secondes) et repos sont déjà remplis. Change-les si besoin, puis **Enregistrer**.
+
+</td>
+</tr>
+</table>
+
+> [!TIP]
+> Ton exo n'est pas dans la liste ? **Écris simplement son nom** et enregistre : la saisie est libre.
 
 ### Modifier un exercice
 
@@ -171,11 +232,11 @@ Si tu as fait le max de reps partout sur un exo :
 <td>
 
 **1. Charge** de départ, et de combien elle monte à chaque fois.
-**2. Séries**, temps de repos et fourchette de reps.
-**3. Remplaçant** si la machine est prise, avec sa charge.
-**4. Enregistrer.**
+**2. Séries** et **temps de repos**.
+**3. Compter en** répétitions ou en secondes.
+**4. Minimum et maximum** de reps (ou de secondes).
 
-Tu peux aussi **déplacer** l'exo dans la liste ou le **supprimer**.
+Plus bas : le **remplaçant**, et les boutons pour **déplacer** ou **supprimer** l'exo.
 
 </td>
 </tr>
@@ -186,15 +247,16 @@ Tu peux aussi **déplacer** l'exo dans la liste ou le **supprimer**.
 
 | Champ | À quoi ça sert |
 |---|---|
-| Nom de l'exo | Le nom affiché |
-| Charge (kg) | La charge de départ |
+| Nom de l'exo | Le nom affiché, avec suggestions pendant la saisie |
+| Charge (kg) | La charge de départ (vide pour le poids du corps) |
 | Monter de (kg) | Le pas des boutons − et +, et de la progression |
 | Une charge dans chaque main | Affiche « 2 × » devant la charge |
 | Séries | Le nombre de disques |
 | Repos (secondes) | La durée du minuteur |
-| Reps minimum / maximum | La fourchette de reps visée |
-| Si la machine est prise | Le nom de l'exercice de remplacement |
-| Charge du remplaçant | La charge de l'exercice de remplacement |
+| Compter en | Répétitions, ou secondes pour le gainage et le cardio |
+| Minimum / maximum | La fourchette visée, en reps ou en secondes |
+| Remplaçant | L'exo à faire si la machine est prise, ou une variante |
+| Charge du remplaçant | La charge de cet exo de remplacement |
 
 </details>
 
@@ -241,6 +303,8 @@ Tu peux aussi **déplacer** l'exo dans la liste ou le **supprimer**.
 
 **2. Restaurer une sauvegarde** : choisis ton fichier, vérifie ce qu'il contient, puis **Tout remplacer**.
 
+**3. Revoir le tuto.**
+
 </td>
 </tr>
 </table>
@@ -257,8 +321,8 @@ Tu peux aussi **déplacer** l'exo dans la liste ou le **supprimer**.
 L'appli suit automatiquement le thème de ton téléphone.
 
 <p align="center">
-  <img src="images/sombre-jambes.png" alt="Séance jambes en mode sombre" width="260">
-  <img src="images/sombre-dos.png" alt="Séance dos en mode sombre" width="260">
+  <img src="images/sombre-haut.png" alt="Séance haut du corps en mode sombre" width="260">
+  <img src="images/sombre-maison.png" alt="Séance maison en mode sombre" width="260">
 </p>
 
 ---
@@ -290,6 +354,18 @@ Vérifie que tu es bien dans <b>Safari</b>, pas dans le navigateur intégré d'u
 </details>
 
 <details>
+<summary><b>Mon exo n'est pas dans les suggestions.</b></summary>
+<br>
+Pas de problème : écris son nom en entier et enregistre. La liste n'est qu'une aide, la saisie reste libre. La prochaine fois, ton exo te sera proposé en premier.
+</details>
+
+<details>
+<summary><b>Comment je revois le tuto ?</b></summary>
+<br>
+Va dans l'onglet <b>Historique</b>, touche <b>Sauvegarde</b> en haut à droite, puis <b>Revoir le tuto</b>.
+</details>
+
+<details>
 <summary><b>L'appli ne s'ouvre pas en mode avion.</b></summary>
 <br>
 Ouvre-la une fois avec du réseau depuis l'icône, et attends le message « ton carnet marche maintenant sans réseau ». Ensuite, réessaie.
@@ -298,19 +374,19 @@ Ouvre-la une fois avec du réseau depuis l'icône, et attends le message « ton 
 <details>
 <summary><b>J'ai coché une série par erreur.</b></summary>
 <br>
-Touche le disque plusieurs fois : chaque appui enlève une rep, puis le disque se vide. Pour tout recommencer, touche « Effacer les séries cochées » en bas de la séance.
+Touche le disque plusieurs fois : chaque appui enlève une rep (ou quelques secondes), puis le disque se vide. Pour tout recommencer, touche « Effacer les séries cochées » en bas de la séance.
 </details>
 
 <details>
-<summary><b>Je peux avoir plus de 4 séances ?</b></summary>
+<summary><b>Je peux avoir plus de 3 séances ?</b></summary>
 <br>
-Oui, autant que tu veux. Touche « Modifier » en haut d'une séance, puis « Créer une autre séance ».
+Oui, autant que tu veux, une par jour de la semaine ou plusieurs le même jour. Touche « Modifier » en haut d'une séance, puis « Créer une autre séance ».
 </details>
 
 <details>
 <summary><b>Comment je récupère une mise à jour ?</b></summary>
 <br>
-Ouvre l'appli avec du réseau : elle télécharge la nouvelle version en arrière-plan. Ferme-la et rouvre-la, et la mise à jour est là. Tes données ne sont pas touchées.
+Ouvre l'appli avec du réseau : elle télécharge la nouvelle version en arrière-plan. Ferme-la et rouvre-la, et la mise à jour est là. Tes séances et ton historique ne sont pas touchés.
 </details>
 
 ---
@@ -318,7 +394,7 @@ Ouvre l'appli avec du réseau : elle télécharge la nouvelle version en arrièr
 ## 🛠️ Héberger ta propre copie
 
 <details>
-<summary><b>Pour avoir ta propre version de l'appli (programme de départ, design…)</b></summary>
+<summary><b>Pour avoir ta propre version de l'appli (programme de départ, exos, design…)</b></summary>
 
 ### Mettre ta copie en ligne
 
@@ -331,46 +407,51 @@ Ouvre l'appli avec du réseau : elle télécharge la nouvelle version en arrièr
 > [!NOTE]
 > Le dépôt doit être **public** pour que GitHub Pages marche avec un compte gratuit.
 
-### Changer le programme de départ
+### Ajouter des exos à la base
 
-Il est dans `index.html`, dans la constante `DEPART`. Chaque exercice ressemble à ça :
+La base est dans `exos.js`, une ligne par exercice, rangée par groupe de muscles :
 
-```js
-{"id":"dc","nom":"Développé couché","kg":80,"s":4,"lo":6,"hi":8,"repos":150,"alt":"Développé machine","altKg":null,"pas":2.5,"duo":false}
+```
+# Pecs
+Développé couché | B | p
+Pompes | C | p
+Gainage (planche) | C | t
 ```
 
-| Clé | Signification |
-|---|---|
-| `id` | Identifiant unique de l'exo, sans espace |
-| `nom` | Nom affiché |
-| `kg` | Charge, ou `null` si elle reste à trouver |
-| `s` | Nombre de séries |
-| `lo` / `hi` | Reps minimum / maximum |
-| `repos` | Temps de repos, en secondes |
-| `alt` | Exercice de remplacement (`""` si aucun) |
-| `altKg` | Charge du remplaçant, ou `null` |
-| `pas` | De combien monte la charge, en kg |
-| `duo` | `true` si une charge dans chaque main |
+- **Matériel :** `B` barre, `D` deux haltères, `H` un haltère, `M` machine, `P` poulie, `K` kettlebell, `E` élastique, `C` poids du corps, `X` autre.
+- **Type :** `p` polyarticulaire, `i` isolation, `t` en secondes, `c` cardio. Il sert à pré-remplir les séries, les reps et le repos.
 
-Chaque séance a aussi un `titre` et un jour `j`, de 1 (lundi) à 7 (dimanche). Ce programme sert seulement au tout premier lancement.
+### Changer le programme d'exemple
+
+Il est dans `index.html`, dans la constante `DEPART`. Chaque exo s'écrit sur une ligne :
+
+```js
+X('dc','Développé couché',40,3,8,10,120,'Développé couché haltères'),
+```
+
+Dans l'ordre : identifiant unique, nom, charge (`null` si aucune), séries, minimum, maximum, repos en secondes, remplaçant. On peut ajouter à la fin des options comme `{duo:true}` (une charge dans chaque main), `{pas:2}` (de combien monte la charge) ou `{u:'s'}` (compter en secondes).
+
+Chaque séance a aussi un `titre` et un jour `j`, de 1 (lundi) à 7 (dimanche). Ce programme sert seulement au tout premier lancement : ceux qui ont déjà l'appli gardent le leur.
 
 ### Publier une mise à jour
 
 Après une modification, change le numéro de version dans `sw.js`, pour que les téléphones repartent proprement sur la nouvelle version :
 
 ```js
-const CACHE = 'carnet-v2';
+const CACHE = 'carnet-v3';
 ```
 
 ### Les fichiers du projet
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Toute l'appli : affichage, logique et programme de départ |
+| `index.html` | Toute l'appli : affichage, logique, tuto et programme d'exemple |
+| `exos.js` | La base d'exercices proposés en autocomplétion |
 | `sw.js` | Garde une copie de l'appli dans le téléphone pour le mode sans réseau |
 | `manifest.json` | Nom, icône et couleurs de l'appli installée |
 | `polices.css` | Les polices Barlow, incluses pour marcher sans réseau |
 | `icone-180.png` / `icone-512.png` | Icônes pour iPhone et Android |
+| `tuto/` | Les images du tuto affiché au premier lancement |
 | `images/` | Les images de ce README |
 
 Aucune bibliothèque externe, aucun outil de compilation : des fichiers simples, à modifier directement.
