@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/iPhone-compatible-1557c0?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone">
   <img src="https://img.shields.io/badge/Android-compatible-12803c?style=for-the-badge&logo=android&logoColor=white" alt="Android">
   <img src="https://img.shields.io/badge/Sans_réseau-✓-f7c600?style=for-the-badge" alt="Sans réseau">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-5b5b5b?style=for-the-badge" alt="Licence MIT"></a>
 </p>
 
 <p align="center">
@@ -452,6 +453,7 @@ const CACHE = 'carnet-v3';
 | `polices.css` | Les polices Barlow, incluses pour marcher sans réseau |
 | `icone-180.png` / `icone-512.png` | Icônes pour iPhone et Android |
 | `tuto/` | Les images du tuto affiché au premier lancement |
+| `LICENSE` | La licence MIT du projet |
 | `images/` | Les images de ce README |
 
 Aucune bibliothèque externe, aucun outil de compilation : des fichiers simples, à modifier directement.
@@ -460,7 +462,13 @@ Aucune bibliothèque externe, aucun outil de compilation : des fichiers simples,
 
 ---
 
+## 📄 Licence
+
+Le code est sous **[licence MIT](LICENSE)** : tu peux l'utiliser, le modifier et le partager librement, même pour un usage commercial, à condition de garder la mention de l'auteur et le texte de la licence. Il est fourni tel quel, sans garantie.
+
+---
+
 <p align="center">
-  Créée par <b>Alban</b>, avec l'aide de Claude.<br>
-  <sub>Polices Barlow et Barlow Condensed © The Barlow Project Authors, sous licence <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.</sub>
+  Créée par <b>Alban Van Den Broucke</b>, avec l'aide de Claude.<br>
+  <sub>Code sous licence MIT · Polices Barlow et Barlow Condensed © The Barlow Project Authors, sous licence <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.</sub>
 </p>
