@@ -1,116 +1,188 @@
-# Mon carnet muscu
+<p align="center">
+  <img src="images/banniere.png" alt="Mon carnet muscu : tes séances, tes charges et ton repos dans la poche" width="100%">
+</p>
 
-Un carnet de musculation pour le téléphone, simple et sans pub. Tu suis tes séances, tu notes tes charges, tu valides tes séries, et un minuteur gère tes temps de repos. Tout reste dans ton téléphone, et l'appli marche sans réseau une fois installée.
+<p align="center">
+  <a href="https://vdbalban.github.io/Mon-carnet-muscu/"><img src="https://img.shields.io/badge/Ouvrir_l'appli-d3202a?style=for-the-badge&logoColor=white" alt="Ouvrir l'appli"></a>
+  <img src="https://img.shields.io/badge/iPhone-compatible-1557c0?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone">
+  <img src="https://img.shields.io/badge/Android-compatible-12803c?style=for-the-badge&logo=android&logoColor=white" alt="Android">
+  <img src="https://img.shields.io/badge/Sans_réseau-✓-f7c600?style=for-the-badge" alt="Sans réseau">
+</p>
 
-**Adresse de l'appli :** https://vdbalban.github.io/Mon-carnet-muscu/
+<p align="center">
+  <b>Un carnet de musculation pour ton téléphone, simple, gratuit et sans pub.</b><br>
+  Tu valides tes séries d'un geste, le minuteur gère ton repos, et tout reste dans ton téléphone.
+</p>
 
----
+<p align="center">
+  <img src="images/demo.gif" alt="Démo : on valide les séries en touchant les disques, le minuteur de repos se lance" width="300">
+</p>
 
-## Sommaire
-
-1. [Ce que fait l'appli](#ce-que-fait-lappli)
-2. [Installer l'appli](#installer-lappli)
-3. [Utiliser l'appli](#utiliser-lappli)
-4. [Sauvegarder ses données](#sauvegarder-ses-données)
-5. [Tes données et ta vie privée](#tes-données-et-ta-vie-privée)
-6. [Les limites à connaître](#les-limites-à-connaître)
-7. [Questions fréquentes](#questions-fréquentes)
-8. [Héberger ta propre copie](#héberger-ta-propre-copie)
-9. [Fichiers du projet](#fichiers-du-projet)
-10. [Crédits](#crédits)
-
----
-
-## Ce que fait l'appli
-
-- **Séances par jour :** l'appli ouvre directement la séance du jour, ou la prochaine prévue.
-- **Validation des séries :** tu touches un disque quand ta série est faite.
-- **Minuteur de repos :** il se lance tout seul après chaque série et bipe à la fin.
-- **Charges :** tu les ajustes avec les boutons − et +, ou en tapant le chiffre.
-- **« Machine prise ? » :** un bouton affiche l'exercice de remplacement prévu, avec sa propre charge.
-- **Progression :** quand tu fais le maximum de reps sur toutes les séries d'un exo, l'appli te propose de monter la charge la prochaine fois.
-- **Historique :** chaque séance terminée y est enregistrée, avec les charges et les reps.
-- **Personnalisable :** tu ajoutes, modifies, déplaces ou supprimes les exercices et les séances.
-- **Sauvegarde :** un fichier que tu gardes de côté, pour ne jamais perdre tes données.
-- **Sans réseau :** une fois installée, l'appli s'ouvre même en mode avion.
+<p align="center">
+  <a href="#-installer-lappli">Installer</a> ·
+  <a href="#-pendant-ta-séance">Pendant ta séance</a> ·
+  <a href="#-personnaliser-ton-programme">Personnaliser</a> ·
+  <a href="#-historique-et-sauvegarde">Historique et sauvegarde</a> ·
+  <a href="#-questions-fréquentes">FAQ</a>
+</p>
 
 ---
 
-## Installer l'appli
+## ✨ Ce que fait l'appli
 
-L'appli ne passe pas par l'App Store ou le Play Store : elle s'installe depuis le navigateur, en quelques secondes.
+| | |
+|---|---|
+| 🔴 **Un disque par série** | Tu touches le disque quand la série est faite. C'est tout. |
+| ⏱️ **Minuteur de repos** | Il se lance tout seul après chaque série et bipe à la fin. |
+| 🏋️ **Charges sous la main** | Boutons − et +, ou tu tapes le chiffre directement. |
+| 🔁 **« Machine prise ? »** | Un bouton affiche l'exercice de remplacement, avec sa propre charge. |
+| 📈 **Progression guidée** | Max de reps partout ? L'appli te propose de monter la charge. |
+| 📅 **Historique** | Chaque séance terminée est gardée, avec tes charges et tes reps. |
+| ✏️ **100 % modifiable** | Tes séances, tes exos, tes jours, tes temps de repos. |
+| ✈️ **Marche sans réseau** | Une fois installée, elle s'ouvre même en mode avion. |
+| 🔒 **Privée** | Pas de compte, pas de serveur, pas de pub. Tes données restent chez toi. |
+
+---
+
+## 📲 Installer l'appli
+
+Pas besoin de l'App Store ni du Play Store : l'appli s'installe depuis le navigateur, en 30 secondes.
+
+**👉 Adresse de l'appli : https://vdbalban.github.io/Mon-carnet-muscu/**
 
 ### Sur iPhone
 
-1. Ouvre l'adresse de l'appli dans **Safari**. Si le lien s'ouvre dans une autre appli (Messages, WhatsApp, Instagram…), ouvre-le d'abord dans Safari.
-2. Touche le bouton **Partager** (le carré avec une flèche vers le haut). Selon ta version d'iOS, il est en bas de l'écran ou derrière le bouton « … ».
+<p align="center"><img src="images/installer-iphone.png" alt="Installer sur iPhone en 4 étapes" width="100%"></p>
+
+1. Ouvre le lien dans **Safari**. S'il s'ouvre dans une autre appli (Messages, WhatsApp, Instagram…), ouvre-le d'abord dans Safari.
+2. Touche **Partager** : le carré avec une flèche vers le haut.
 3. Fais défiler et choisis **« Sur l'écran d'accueil »**, puis **Ajouter**.
-4. Ouvre l'appli **depuis la nouvelle icône**, avec du réseau la première fois.
-5. Attends le message **« C'est prêt : ton carnet marche maintenant sans réseau »**.
+4. Ouvre l'appli **depuis l'icône**, avec du réseau la première fois, et attends le message *« C'est prêt : ton carnet marche maintenant sans réseau »*.
 
 ### Sur Android
 
-1. Ouvre l'adresse de l'appli dans **Chrome**.
+<p align="center"><img src="images/installer-android.png" alt="Installer sur Android en 4 étapes" width="100%"></p>
+
+1. Ouvre le lien dans **Chrome**.
 2. Touche le menu **⋮** en haut à droite.
 3. Choisis **« Installer l'application »** ou **« Ajouter à l'écran d'accueil »**.
-4. Ouvre l'appli depuis l'icône, avec du réseau la première fois, et attends le message de confirmation.
+4. Ouvre l'appli depuis l'icône, avec du réseau la première fois.
 
-### Vérifier que tout marche
+> [!TIP]
+> **Pour vérifier :** passe en mode avion, ferme l'appli et rouvre-la depuis l'icône. Elle doit s'ouvrir normalement.
 
-Passe en mode avion, ferme complètement l'appli, puis rouvre-la depuis l'icône. Elle doit s'ouvrir normalement.
+> [!IMPORTANT]
+> Une fois installée, utilise **toujours l'icône**, pas le lien dans le navigateur. Les deux ont chacun leurs propres données.
 
-> **Important :** une fois installée, utilise toujours l'icône, pas le lien dans le navigateur. Les deux ont chacun leurs propres données, qui ne se mélangent pas.
+> [!NOTE]
+> Au premier lancement, l'appli contient un programme sur 4 jours avec les charges de son créateur. **Adapte les charges à ton niveau** avant ta première séance (voir [Personnaliser ton programme](#-personnaliser-ton-programme)).
 
 ---
 
-## Utiliser l'appli
+## 💪 Pendant ta séance
 
-### L'écran principal
+L'appli ouvre directement la séance du jour. Chaque séance a sa couleur, comme les disques à la salle.
 
-En haut, les onglets **Lun, Mar, Jeu, Ven…** correspondent à tes séances, plus un onglet **Historique**. Chaque séance a sa couleur.
+<table>
+<tr>
+<td width="300"><img src="images/seance.png" alt="Écran de séance avec les boutons numérotés" width="280"></td>
+<td>
 
-Sous le nom de la séance, tu vois ta progression, par exemple « 5 séries sur 18 ».
+**1. Valider une série** : touche le disque. Il devient coloré et affiche le nombre de reps. Tu en as fait moins ? Touche encore : chaque appui enlève une rep.
 
-### Pendant ta séance
+**2. Changer la charge** : avec **−** et **+**, ou touche le chiffre pour le taper. « 2 × » veut dire une charge dans chaque main (haltères).
 
-Pour chaque exercice, tu vois :
+**3. Machine prise** : affiche l'exercice de remplacement.
 
-- le nombre de séries, la fourchette de reps et le temps de repos ;
-- la charge, avec les boutons **−** et **+** ;
-- une rangée de **disques**, un par série ;
-- ce que tu as fait la dernière fois sur cet exo.
+**4. Minuteur de repos** : il démarre tout seul. **+30 s** pour souffler un peu plus, **Passer** pour l'arrêter. À la fin, il bipe et affiche *« C'est reparti »*.
 
-**Valider une série :** touche le disque. Il devient coloré, il affiche le nombre maximum de reps prévu, et le minuteur de repos démarre.
+Sous chaque exo, tu vois aussi **ce que tu as fait la dernière fois**.
 
-**Tu as fait moins de reps ?** Touche encore le même disque : chaque appui enlève une rep. Si tu descends trop bas, le disque se vide et la série redevient « à faire ».
+</td>
+</tr>
+</table>
 
-**Changer la charge :** utilise − et + (ils montent ou descendent du pas que tu as choisi pour l'exo), ou touche le chiffre pour le taper directement.
+### La machine est prise ?
 
-> **2 ×** devant la charge veut dire qu'il y a une charge dans chaque main, par exemple pour les haltères.
+<table>
+<tr>
+<td width="300"><img src="images/machine.png" alt="L'exercice de remplacement est affiché" width="280"></td>
+<td>
 
-**La machine est prise :** touche **« Machine prise ? »**. L'exercice affiche le remplaçant, avec sa propre charge et son propre historique. Touche **« Revenir à l'exo prévu »** pour revenir en arrière.
+Touche **« Machine prise ? »** : l'exercice affiche son remplaçant, avec sa propre charge et son propre historique.
 
-### Le minuteur de repos
+**1.** Touche **« Revenir à l'exo prévu »** pour revenir en arrière.
 
-Il apparaît en bas de l'écran après chaque série validée.
+Le remplaçant se règle dans la fiche de l'exercice, avec **Modifier**.
 
-- **+30 s :** ajoute 30 secondes de repos.
-- **Passer :** arrête le minuteur.
-- À la fin, il bipe et affiche **« C'est reparti »**.
+</td>
+</tr>
+</table>
 
 ### Terminer la séance
 
-En bas de la page, touche **« Terminer la séance »**. Elle part dans l'historique.
+<table>
+<tr>
+<td align="center" width="50%"><img src="images/bas-seance.png" alt="Bas de la séance" width="280"></td>
+<td align="center" width="50%"><img src="images/fin-seance.png" alt="Séance enregistrée, proposition de monter la charge" width="280"></td>
+</tr>
+<tr>
+<td>
 
-Si tu as fait le maximum de reps sur toutes les séries d'un exercice, l'appli te propose de monter la charge. Touche **« Monter »** pour l'accepter.
+En bas de la séance :
 
-Si tu veux tout recommencer sans enregistrer, touche **« Effacer les séries cochées »**.
+**1. Ajouter un exo** à cette séance.
 
-> Tu peux fermer l'appli en pleine séance : les séries cochées restent en mémoire, et tu reprends là où tu t'étais arrêté.
+**2. Terminer la séance** : elle part dans l'historique.
+
+</td>
+<td>
+
+Si tu as fait le max de reps partout sur un exo :
+
+**1. Monter** : la charge augmente pour la prochaine fois.
+
+**2. Sauvegarde** : un raccourci pour mettre tes données à l'abri.
+
+</td>
+</tr>
+</table>
+
+> [!TIP]
+> Tu peux fermer l'appli en pleine séance : tes séries cochées restent, et tu reprends là où tu t'étais arrêté.
+
+---
+
+## ✏️ Personnaliser ton programme
 
 ### Modifier un exercice
 
-Touche **« Modifier »** à côté du nom de l'exercice. Tu peux changer :
+<table>
+<tr>
+<td align="center" width="50%"><img src="images/bouton-modifier-exo.png" alt="Bouton Modifier à côté d'un exercice" width="280"></td>
+<td align="center" width="50%"><img src="images/modifier-exo.png" alt="Fenêtre Modifier l'exo" width="280"></td>
+</tr>
+<tr>
+<td>
+
+**1.** Touche **Modifier** à côté du nom de l'exercice.
+
+</td>
+<td>
+
+**1. Charge** de départ, et de combien elle monte à chaque fois.
+**2. Séries**, temps de repos et fourchette de reps.
+**3. Remplaçant** si la machine est prise, avec sa charge.
+**4. Enregistrer.**
+
+Tu peux aussi **déplacer** l'exo dans la liste ou le **supprimer**.
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>📋 Le détail de chaque champ</b></summary>
 
 | Champ | À quoi ça sert |
 |---|---|
@@ -124,106 +196,144 @@ Touche **« Modifier »** à côté du nom de l'exercice. Tu peux changer :
 | Si la machine est prise | Le nom de l'exercice de remplacement |
 | Charge du remplaçant | La charge de l'exercice de remplacement |
 
-Dans la même fenêtre, tu peux aussi **déplacer** l'exercice dans la liste ou le **supprimer**.
+</details>
 
-Pour ajouter un exercice, touche **« Ajouter un exo »** en bas de la séance.
+### Créer une nouvelle séance
 
-### Modifier une séance
+<table>
+<tr>
+<td align="center" width="25%"><img src="images/bouton-modifier-seance.png" alt="Bouton Modifier de la séance" width="200"></td>
+<td align="center" width="25%"><img src="images/modifier-seance.png" alt="Fenêtre Modifier la séance" width="200"></td>
+<td align="center" width="25%"><img src="images/nouvelle-seance.png" alt="Fenêtre Nouvelle séance" width="200"></td>
+<td align="center" width="25%"><img src="images/seance-vide.png" alt="La nouvelle séance, prête à remplir" width="200"></td>
+</tr>
+<tr>
+<td valign="top"><b>1.</b> Touche <b>Modifier</b> en haut à droite. <b>2.</b> Les onglets en haut changent de séance.</td>
+<td valign="top">Tu peux changer le <b>nom (1)</b> et le <b>jour (2)</b>, ou <b>créer une autre séance (3)</b>.</td>
+<td valign="top">Donne-lui un nom et un jour, puis <b>Enregistrer (1)</b>.</td>
+<td valign="top">Elle apparaît dans les <b>onglets (1)</b>. Touche <b>Ajouter un exo (2)</b> pour la remplir.</td>
+</tr>
+</table>
 
-Touche **« Modifier »** en haut à droite, dans la bande de couleur. Tu peux changer le nom et le jour de la séance, en **créer une nouvelle** ou la **supprimer**.
-
-> Toutes les suppressions se confirment par un deuxième appui, pour éviter les erreurs.
-
-### L'historique
-
-L'onglet **Historique** liste toutes tes séances terminées, de la plus récente à la plus ancienne, avec les charges et les reps de chaque exercice.
-
----
-
-## Sauvegarder ses données
-
-Tes données sont seulement dans ton téléphone. **Si tu supprimes l'icône de l'appli, tu perds tout.** La sauvegarde est là pour ça.
-
-### Faire une sauvegarde
-
-1. Va dans l'onglet **Historique**, puis touche **« Sauvegarde »** en haut à droite. Le bouton est aussi proposé à la fin de chaque séance.
-2. Touche **« Sauvegarder maintenant »**.
-3. Range le fichier dans **Fichiers** (iPhone) ou **Téléchargements** (Android), ou envoie-le-toi par mail.
-
-Le fichier s'appelle par exemple `carnet-muscu-2026-12-23.json`. Il contient ton programme et tout ton historique.
-
-> L'appli te rappelle de sauvegarder si ta dernière sauvegarde a plus de 14 jours.
-
-### Restaurer une sauvegarde
-
-1. Va dans **Historique**, puis **Sauvegarde**.
-2. Touche **« Restaurer une sauvegarde »** et choisis ton fichier.
-3. L'appli te montre ce qu'il contient. Touche **« Tout remplacer »** pour confirmer.
-
-> **Attention :** la restauration remplace tout ce qu'il y a dans l'appli. Si le fichier n'est pas une sauvegarde valide, rien n'est changé.
-
-### Changer de téléphone
-
-Fais une sauvegarde sur l'ancien téléphone, envoie-toi le fichier, installe l'appli sur le nouveau, puis restaure la sauvegarde.
+> [!NOTE]
+> Toutes les suppressions se confirment par un **deuxième appui**, pour éviter les erreurs.
 
 ---
 
-## Tes données et ta vie privée
+## 📅 Historique et sauvegarde
 
-- Tout est enregistré **dans ton téléphone**, dans la mémoire du navigateur.
-- Rien n'est envoyé sur internet : pas de compte, pas de serveur, pas de pub, pas de suivi.
-- Personne d'autre que toi ne voit tes séances, même la personne qui t'a partagé l'appli.
-- Le réseau sert seulement à télécharger l'appli la première fois, et ses mises à jour.
+<table>
+<tr>
+<td align="center" width="50%"><img src="images/historique.png" alt="Onglet Historique" width="280"></td>
+<td align="center" width="50%"><img src="images/sauvegarde.png" alt="Fenêtre Sauvegarde" width="280"></td>
+</tr>
+<tr>
+<td>
+
+**1. Historique** : toutes tes séances terminées, de la plus récente à la plus ancienne, avec charges et reps.
+
+**2. Sauvegarde** : ouvre la fenêtre de sauvegarde.
+
+</td>
+<td>
+
+**1. Sauvegarder maintenant** : crée un fichier, par exemple `carnet-muscu-2026-12-23.json`. Range-le dans **Fichiers** ou envoie-le-toi par mail.
+
+**2. Restaurer une sauvegarde** : choisis ton fichier, vérifie ce qu'il contient, puis **Tout remplacer**.
+
+</td>
+</tr>
+</table>
+
+> [!WARNING]
+> Tes données sont **seulement dans ton téléphone**. Si tu supprimes l'icône de l'appli, tu perds tout. **Fais une sauvegarde régulièrement** : l'appli te le rappelle au bout de 14 jours.
+
+**Changer de téléphone :** sauvegarde sur l'ancien, envoie-toi le fichier, installe l'appli sur le nouveau, puis restaure.
 
 ---
 
-## Les limites à connaître
+## 🌙 Mode sombre
 
-- **Le bip du minuteur** sonne seulement si l'appli est ouverte à l'écran. L'appli essaie de garder l'écran allumé pendant le repos, mais si tu verrouilles le téléphone ou changes d'appli, tu n'auras pas de bip.
-- **Supprimer l'icône supprime les données.** Pense à sauvegarder régulièrement.
-- **Le lien et l'appli installée ne partagent pas les données.** Utilise toujours l'icône.
-- **Pas de synchronisation** entre plusieurs appareils. Pour passer de l'un à l'autre, utilise la sauvegarde.
-- **Sur iPhone**, si tu n'ouvres pas l'appli pendant plusieurs semaines, iOS peut parfois effacer ses données pour libérer de la place. Encore une raison de sauvegarder.
+L'appli suit automatiquement le thème de ton téléphone.
+
+<p align="center">
+  <img src="images/sombre-jambes.png" alt="Séance jambes en mode sombre" width="260">
+  <img src="images/sombre-dos.png" alt="Séance dos en mode sombre" width="260">
+</p>
 
 ---
 
-## Questions fréquentes
+## 🔒 Tes données et ta vie privée
 
-**Le programme de départ, c'est quoi ?**
-Au premier lancement, l'appli contient un programme sur 4 jours : pecs + triceps, dos + biceps, jambes, épaules + bras. Les charges sont celles de la personne qui a créé l'appli. **Adapte-les à ton niveau** avant ta première séance, avec « Modifier » ou les boutons − et +. Tu peux aussi tout supprimer et créer tes propres séances.
+- Tout est enregistré **dans ton téléphone**, nulle part ailleurs.
+- Rien n'est envoyé sur internet : **pas de compte, pas de serveur, pas de pub, pas de suivi**.
+- Même la personne qui t'a partagé l'appli ne voit pas tes séances.
+- Le réseau sert seulement à télécharger l'appli et ses mises à jour.
 
-**Je ne vois pas « Sur l'écran d'accueil » sur iPhone.**
-Vérifie que tu es bien dans Safari, pas dans le navigateur intégré d'une autre appli. Fais aussi défiler le menu Partager jusqu'en bas.
+---
 
-**L'appli ne s'ouvre pas en mode avion.**
+## ⚠️ Les limites à connaître
+
+- **Le bip du minuteur** sonne seulement si l'appli est ouverte à l'écran. Elle essaie de garder l'écran allumé pendant le repos, mais si tu verrouilles le téléphone ou changes d'appli, pas de bip.
+- **Supprimer l'icône supprime les données.** Sauvegarde régulièrement.
+- **Pas de synchronisation** entre plusieurs appareils : passe par la sauvegarde.
+- **Sur iPhone**, si tu n'ouvres pas l'appli pendant plusieurs semaines, iOS peut parfois effacer ses données pour libérer de la place.
+
+---
+
+## ❓ Questions fréquentes
+
+<details>
+<summary><b>Je ne trouve pas « Sur l'écran d'accueil » sur iPhone.</b></summary>
+<br>
+Vérifie que tu es bien dans <b>Safari</b>, pas dans le navigateur intégré d'une autre appli. Fais défiler le menu Partager jusqu'en bas : l'option est parfois cachée.
+</details>
+
+<details>
+<summary><b>L'appli ne s'ouvre pas en mode avion.</b></summary>
+<br>
 Ouvre-la une fois avec du réseau depuis l'icône, et attends le message « ton carnet marche maintenant sans réseau ». Ensuite, réessaie.
+</details>
 
-**Comment je récupère une mise à jour ?**
+<details>
+<summary><b>J'ai coché une série par erreur.</b></summary>
+<br>
+Touche le disque plusieurs fois : chaque appui enlève une rep, puis le disque se vide. Pour tout recommencer, touche « Effacer les séries cochées » en bas de la séance.
+</details>
+
+<details>
+<summary><b>Je peux avoir plus de 4 séances ?</b></summary>
+<br>
+Oui, autant que tu veux. Touche « Modifier » en haut d'une séance, puis « Créer une autre séance ».
+</details>
+
+<details>
+<summary><b>Comment je récupère une mise à jour ?</b></summary>
+<br>
 Ouvre l'appli avec du réseau : elle télécharge la nouvelle version en arrière-plan. Ferme-la et rouvre-la, et la mise à jour est là. Tes données ne sont pas touchées.
-
-**J'ai coché une série par erreur.**
-Touche le disque plusieurs fois jusqu'à ce qu'il se vide.
-
-**Je peux avoir plus de 4 séances ?**
-Oui. Touche « Modifier » en haut d'une séance, puis « Créer une autre séance ».
+</details>
 
 ---
 
-## Héberger ta propre copie
+## 🛠️ Héberger ta propre copie
 
-Si tu veux ta propre version, par exemple pour changer le programme de départ ou le design :
+<details>
+<summary><b>Pour avoir ta propre version de l'appli (programme de départ, design…)</b></summary>
+
+### Mettre ta copie en ligne
 
 1. Crée un compte sur [GitHub](https://github.com) si tu n'en as pas.
-2. Ouvre le dépôt de l'appli et clique sur **Fork** pour en faire une copie sur ton compte.
+2. Clique sur **Fork** en haut de ce dépôt pour en faire une copie sur ton compte.
 3. Dans ta copie, va dans **Settings > Pages**.
 4. Dans « Build and deployment », choisis **Deploy from a branch**, la branche **main** et le dossier **/ (root)**, puis **Save**.
-5. Après une ou deux minutes, ton appli est en ligne à l'adresse `https://ton-pseudo.github.io/nom-du-depot/`.
+5. Après une ou deux minutes, ton appli est en ligne sur `https://ton-pseudo.github.io/nom-du-depot/`.
 
+> [!NOTE]
 > Le dépôt doit être **public** pour que GitHub Pages marche avec un compte gratuit.
 
 ### Changer le programme de départ
 
-Le programme de départ est dans `index.html`, dans la constante `DEPART`. Chaque exercice ressemble à ça :
+Il est dans `index.html`, dans la constante `DEPART`. Chaque exercice ressemble à ça :
 
 ```js
 {"id":"dc","nom":"Développé couché","kg":80,"s":4,"lo":6,"hi":8,"repos":150,"alt":"Développé machine","altKg":null,"pas":2.5,"duo":false}
@@ -242,38 +352,34 @@ Le programme de départ est dans `index.html`, dans la constante `DEPART`. Chaqu
 | `pas` | De combien monte la charge, en kg |
 | `duo` | `true` si une charge dans chaque main |
 
-Chaque séance a aussi un `titre` et un jour `j`, de 1 (lundi) à 7 (dimanche).
-
-> Ce programme sert seulement au tout premier lancement. Les personnes qui ont déjà installé l'appli gardent le leur.
+Chaque séance a aussi un `titre` et un jour `j`, de 1 (lundi) à 7 (dimanche). Ce programme sert seulement au tout premier lancement.
 
 ### Publier une mise à jour
 
-Après avoir modifié un fichier, change le numéro de version dans `sw.js` :
+Après une modification, change le numéro de version dans `sw.js`, pour que les téléphones repartent proprement sur la nouvelle version :
 
 ```js
 const CACHE = 'carnet-v2';
 ```
 
-Ça force les téléphones à repartir proprement sur la nouvelle version.
-
----
-
-## Fichiers du projet
+### Les fichiers du projet
 
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Toute l'appli : affichage, logique et programme de départ |
-| `sw.js` | Garde une copie de l'appli dans le téléphone pour qu'elle marche sans réseau |
-| `manifest.json` | Nom, icône et couleurs de l'appli une fois installée |
+| `sw.js` | Garde une copie de l'appli dans le téléphone pour le mode sans réseau |
+| `manifest.json` | Nom, icône et couleurs de l'appli installée |
 | `polices.css` | Les polices Barlow, incluses pour marcher sans réseau |
-| `icone-180.png` | Icône pour l'iPhone |
-| `icone-512.png` | Grande icône pour Android |
+| `icone-180.png` / `icone-512.png` | Icônes pour iPhone et Android |
+| `images/` | Les images de ce README |
 
-L'appli n'utilise aucune bibliothèque externe et aucun outil de compilation : ce sont des fichiers simples, à modifier directement.
+Aucune bibliothèque externe, aucun outil de compilation : des fichiers simples, à modifier directement.
+
+</details>
 
 ---
 
-## Crédits
-
-- Créée par **Alban**, avec l'aide de Claude.
-- Polices **Barlow** et **Barlow Condensed** : © The Barlow Project Authors, sous licence [SIL Open Font License 1.1](https://openfontlicense.org).
+<p align="center">
+  Créée par <b>Alban</b>, avec l'aide de Claude.<br>
+  <sub>Polices Barlow et Barlow Condensed © The Barlow Project Authors, sous licence <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.</sub>
+</p>
