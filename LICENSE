@@ -22,7 +22,6 @@ SOFTWARE.
 
 ---
 
-Les polices Barlow et Barlow Condensed (fichier polices.css) ne sont pas
-couvertes par cette licence : elles appartiennent à The Barlow Project Authors
-et sont distribuées sous licence SIL Open Font License 1.1
-(https://openfontlicense.org).
+La police Archivo (fichier archivo.woff2) n'est pas couverte par cette licence :
+elle appartient à The Archivo Project Authors et elle est distribuée sous licence
+SIL Open Font License 1.1. Le texte complet est dans LICENSE-ARCHIVO.txt.
