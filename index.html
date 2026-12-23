@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Mon carnet muscu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Carnet de musculation : séances, charges, repos et historique. Marche sans réseau.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d3202a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carnet">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<link rel="stylesheet" href="polices.css">
+<style>
+/* Couleurs des disques de salle : rouge, bleu, jaune, vert. Une couleur par séance. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f4f4f2);--mut:light-dark(#5c5c5c,#adadaa);--line:light-dark(#dcdcda,#333);--fill:light-dark(#f0f0ee,#232323);--c:#d3202a;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:8px;background:var(--fill);padding:0 14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--c);color:var(--on)}button.txt{background:none;color:var(--mut);padding:0 8px}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+p{margin:0}.mut{color:var(--mut)}
+.w{max-width:720px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<style>
+/* La bande du haut est plus foncée : l’heure et la batterie de l’iPhone y restent lisibles. */
+header{background:var(--c);color:var(--on);border-top:env(safe-area-inset-top) solid color-mix(in srgb,var(--c) 50%,#000);padding-top:14px}
+header h1{font-size:clamp(36px,10vw,52px);padding:14px 0 2px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;padding-bottom:16px}
+.top button{background:none;border:2px solid currentColor;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1 0 auto;background:none;padding:0 10px;color:inherit}
+nav button[aria-current=true]{background:var(--on);color:var(--c)}
+#msg{background:var(--ink);color:var(--bg)}#msg .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+#msg button{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="w"><nav id="nav" aria-label="Séances"></nav><div class="top"><div><h1 id="title">Mon carnet</h1><p id="sub"></p></div><button id="eds" hidden>Modifier</button></div></div></header>
+<div id="msg" role="status" hidden><div class="w"><span id="msgt"></span><button id="msgx">OK</button></div></div>
+<style>
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+article{padding:20px 0;border-bottom:1px solid var(--line)}
+article h2{font-size:26px}
+.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hd{justify-content:space-between;flex-wrap:nowrap;align-items:start}
+.kg{display:flex;align-items:center;gap:6px;margin:12px 0}
+.kg button{width:48px;height:48px;font-size:24px;padding:0}
+.kg label{display:flex;align-items:baseline;justify-content:center;gap:4px;min-width:130px}
+.kg input{width:92px;height:52px;border:0;border-bottom:2px solid var(--line);background:none;text-align:center;font:700 38px/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:0;border-radius:0}
+.kg input::placeholder{color:var(--mut);opacity:1;font-size:22px}
+.pl{width:56px;height:56px;border-radius:50%;padding:0;font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;background:var(--fill);color:var(--mut);box-shadow:inset 0 0 0 2px var(--line),inset 0 0 0 7px var(--fill),inset 0 0 0 8px var(--line)}
+.pl.on{background:var(--c);color:var(--on);box-shadow:inset 0 0 0 7px var(--c),inset 0 0 0 9px color-mix(in srgb,var(--on) 55%,var(--c))}
+.last{margin-top:12px;font-size:15px}
+.up{font-weight:600;margin-top:8px}
+.end{padding:24px 0;display:grid;gap:10px}.end .go{min-height:56px;font-size:18px}
+.log{padding:18px 0;border-bottom:1px solid var(--line)}.log h2{font-size:24px}
+.log ul{list-style:none;margin:10px 0 0;padding:0}.log li{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.log li span:last-child{text-align:right;flex:none;max-width:55%}
+#tm{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+#tm .w{display:flex;align-items:center;gap:10px;padding-block:10px}#tm .n{font-size:42px;flex:1;font-variant-numeric:tabular-nums}
+#tm button{background:color-mix(in srgb,var(--bg) 18%,var(--ink));color:var(--bg)}
+#tm.ok{background:var(--c);color:var(--on)}#tm.ok button{background:var(--on);color:var(--c)}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:88dvh;padding:20px;overflow:auto}
+dialog::backdrop{background:#000a}dialog h2{font-size:28px;margin-bottom:14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form label{display:grid;gap:4px;font-size:15px;color:var(--mut)}form .f{grid-column:1/-1}
+form input:not([type=checkbox]),form select{width:100%;height:46px;border:1px solid var(--line);border-radius:8px;background:var(--fill);color:var(--ink);padding:0 12px;font:16px Barlow,system-ui,sans-serif}
+form .ck{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink)}.ck input{width:22px;height:22px;accent-color:var(--c)}
+.sug{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.sug button{flex:none}
+dialog p+p{margin-top:10px}.col{display:grid;gap:10px;margin-top:18px}
+.tip{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--fill)}
+</style>
+<main class="w" id="main"></main>
+<div id="tm" hidden><div class="w"><span class="n" id="tt" role="timer"></span><button id="t30">+30 s</button><button id="tx">Passer</button></div></div>
+<dialog id="dlg"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const J=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const COL=[['#d3202a','#fff'],['#1557c0','#fff'],['#f7c600','#141414'],['#12803c','#fff'],['#5b5b5b','#fff']];
+const fr=n=>n==null?'':String(n).replace('.',','),num=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)&&v>=0?Math.round(v*100)/100:null};
+const aInstaller=navigator.standalone===false;/* vrai seulement dans Safari sur iPhone, avant l'installation */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const kgt=(k,duo)=>k==null?'sans charge notée':(duo?'2 × ':'')+fr(k)+' kg';
+const day=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const rest=s=>s>=60?Math.floor(s/60)+'\u00a0min'+(s%60?'\u00a0'+s%60:''):s+' s';
+let tab=null,S={},D={},L={},dlgState=null,dirty=false;
+const list=()=>Object.values(S).sort((a,b)=>(a.j-b.j)||(a.o||0)-(b.o||0));
+
+/* Programme de départ : sert seulement au tout premier lancement. */
+const DEPART={
+ pecs:{titre:"Pecs + triceps",j:1,o:1,ex:[
+  {"id":"dc","nom":"Développé couché","kg":80,"s":4,"lo":6,"hi":8,"repos":150,"alt":"Développé machine","altKg":null,"pas":2.5,"duo":false},
+  {"id":"dci","nom":"Développé incliné haltères","kg":27.5,"s":3,"lo":8,"hi":10,"repos":150,"alt":"Incliné guidé","altKg":null,"pas":2.5,"duo":true},
+  {"id":"fly","nom":"Fly machine","kg":95,"s":3,"lo":10,"hi":15,"repos":75,"alt":"Fly aux poulies","altKg":null,"pas":5,"duo":false},
+  {"id":"dips","nom":"Dips machine","kg":null,"s":3,"lo":8,"hi":12,"repos":75,"alt":"Développé décliné machine","altKg":null,"pas":5,"duo":false},
+  {"id":"tri","nom":"Extension triceps poulie","kg":50,"s":3,"lo":10,"hi":12,"repos":75,"alt":"Machine triceps","altKg":null,"pas":2.5,"duo":false},
+  {"id":"tricorde","nom":"Extension corde au-dessus de la tête","kg":null,"s":2,"lo":12,"hi":15,"repos":75,"alt":"Même exo avec un haltère","altKg":null,"pas":2.5,"duo":false}]},
+ dos:{titre:"Dos + biceps",j:2,o:2,ex:[
+  {"id":"tv","nom":"Tirage vertical","kg":80,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Tractions élastique rouge","altKg":null,"pas":2.5,"duo":false},
+  {"id":"tpb","nom":"Tirage poulie basse","kg":73,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Tirage Panatta","altKg":40,"pas":2.5,"duo":false},
+  {"id":"row","nom":"Rowing machine, buste appuyé","kg":null,"s":3,"lo":8,"hi":12,"repos":75,"alt":"Rowing haltère","altKg":null,"pas":2.5,"duo":false},
+  {"id":"pull","nom":"Pull-over poulie","kg":null,"s":3,"lo":12,"hi":15,"repos":75,"alt":"Pull-over machine","altKg":null,"pas":2.5,"duo":false},
+  {"id":"curl","nom":"Curl haltères","kg":16,"s":3,"lo":8,"hi":10,"repos":75,"alt":"Curl poulie","altKg":null,"pas":2,"duo":true},
+  {"id":"curlm","nom":"Curl machine","kg":45,"s":2,"lo":12,"hi":15,"repos":75,"alt":"Curl pupitre","altKg":null,"pas":2.5,"duo":false}]},
+ jambes:{titre:"Jambes",j:4,o:4,ex:[
+  {"id":"presse","nom":"Presse","kg":220,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Squat guidé","altKg":null,"pas":10,"duo":false},
+  {"id":"rdl","nom":"Soulevé de terre roumain","kg":70,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Version haltères","altKg":null,"pas":2.5,"duo":false},
+  {"id":"hack","nom":"Hack squat","kg":null,"s":3,"lo":8,"hi":12,"repos":75,"alt":"Fentes haltères","altKg":null,"pas":5,"duo":false},
+  {"id":"lc","nom":"Leg curl allongé","kg":45,"s":4,"lo":10,"hi":12,"repos":75,"alt":"Leg curl assis","altKg":null,"pas":2.5,"duo":false},
+  {"id":"le","nom":"Leg extension","kg":55,"s":3,"lo":12,"hi":15,"repos":75,"alt":"","altKg":null,"pas":2.5,"duo":false},
+  {"id":"mol","nom":"Mollets assis","kg":75,"s":4,"lo":10,"hi":15,"repos":75,"alt":"Mollets à la presse","altKg":null,"pas":5,"duo":false}]},
+ epaules:{titre:"Épaules + bras",j:5,o:5,ex:[
+  {"id":"dev","nom":"Développé épaules machine","kg":null,"s":4,"lo":8,"hi":10,"repos":150,"alt":"Développé haltères assis","altKg":null,"pas":2.5,"duo":false},
+  {"id":"lat","nom":"Élévations latérales","kg":8,"s":4,"lo":12,"hi":15,"repos":75,"alt":"Élévations à la poulie","altKg":null,"pas":2,"duo":true},
+  {"id":"rear","nom":"Fly arrière","kg":70,"s":4,"lo":12,"hi":15,"repos":75,"alt":"Oiseau aux poulies","altKg":null,"pas":5,"duo":false},
+  {"id":"mart","nom":"Curl marteau","kg":null,"s":3,"lo":10,"hi":12,"repos":75,"alt":"Curl corde à la poulie","altKg":null,"pas":2,"duo":true},
+  {"id":"tri2","nom":"Triceps poulie","kg":50,"s":3,"lo":10,"hi":12,"repos":75,"alt":"Machine triceps","altKg":null,"pas":2.5,"duo":false}]}};
+
+/* Enregistrement : tout reste dans le téléphone (localStorage), une entrée par séance.
+   carnet:seances/… = le programme, carnet:encours/… = les séries cochées, carnet:logs/… = l'historique. */
+const K='carnet:',LS=window.localStorage;
+let hide=0;
+function say(t,ms){$('msgt').textContent=t;$('msg').hidden=false;clearTimeout(hide);if(ms)hide=setTimeout(()=>$('msg').hidden=true,ms)}
+$('msgx').onclick=()=>$('msg').hidden=true;
+function save(p,v){try{v==null?LS.removeItem(K+p):LS.setItem(K+p,JSON.stringify(v))}catch(x){say('Impossible d’enregistrer sur ce téléphone. Libère un peu de place, puis réessaie.')}}
+function load(){S={};D={};L={};const m={seances:S,encours:D,logs:L};
+  for(let i=0;i<LS.length;i++){const k=LS.key(i);if(!k.startsWith(K))continue;const[c,id]=k.slice(K.length).split('/');if(!m[c]||!id)continue;
+    try{m[c][id]=JSON.parse(LS.getItem(k));if(c!=='encours')m[c][id].id=id}catch(x){}}}
+
+/* Sauvegarde : un seul fichier avec tout dedans. À la restauration, on vérifie et on nettoie chaque valeur. */
+const reglage=(k,v)=>{try{if(v===undefined)return LS.getItem('carnet-'+k);LS.setItem('carnet-'+k,v)}catch(x){return null}};
+const jours=()=>{const t=+reglage('sauvegarde');return t?Math.floor((Date.now()-t)/864e5):null};
+async function exporter(){
+  const d=new Date(),nom=`carnet-muscu-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  const f=new File([JSON.stringify({app:'carnet-muscu',v:1,le:Date.now(),seances:S,encours:D,logs:L},null,1)],nom,{type:'application/json'});
+  try{
+    if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+  }catch(x){if(x.name!=='AbortError')say('La sauvegarde n’a pas marché. Réessaie.');return false}
+  reglage('sauvegarde',Date.now());return true}
+function verifier(o){
+  if(o?.app!=='carnet-muscu'||!o.seances||typeof o.seances!=='object')return null;
+  const n=(v,d,a,b)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):d,kg=v=>Number.isFinite(v)&&v>=0?v:null,tx=v=>String(v??'').slice(0,200);
+  const reps=r=>(Array.isArray(r)?r:[]).slice(0,10).map(v=>Number.isFinite(v)?Math.round(n(v,0,0,999)):null);
+  const map=(m,f)=>{const r={};for(const k in m||{})if(/^[\w-]{1,60}$/.test(k)&&m[k]&&typeof m[k]==='object')r[k]=f(m[k],k);return r};
+  const arr=v=>(Array.isArray(v)?v:[]).filter(e=>e&&typeof e==='object');
+  const s=map(o.seances,(s,id)=>({id,titre:tx(s.titre),j:Math.round(n(s.j,1,1,7)),o:n(s.o,0,0,9e15),ex:arr(s.ex).map(e=>({id:tx(e.id),nom:tx(e.nom),kg:kg(e.kg),s:Math.round(n(e.s,3,1,10)),lo:Math.round(n(e.lo,8,1,100)),hi:Math.round(n(e.hi,12,1,100)),repos:Math.round(n(e.repos,75,1,900)),alt:tx(e.alt),altKg:kg(e.altKg),pas:n(e.pas,2.5,.1,100),duo:!!e.duo}))}));
+  const d=map(o.encours,x=>({debut:n(x.debut,Date.now(),0,9e15),fin:n(x.fin,Date.now(),0,9e15),reps:map(x.reps,reps),alt:Object.fromEntries(Object.entries(x.alt||{}).map(([k,v])=>[k,!!v]))}));
+  const l=map(o.logs,(l,id)=>({id,t:n(l.t,Date.now(),0,9e15),sid:tx(l.sid),titre:tx(l.titre),ex:arr(l.ex).map(e=>({id:tx(e.id),nom:tx(e.nom),alt:!!e.alt,kg:kg(e.kg),duo:!!e.duo,reps:reps(e.reps)}))}));
+  return{le:o.le,seances:s,encours:d,logs:l}}
+function restaurer(o){const old=[];for(let i=0;i<LS.length;i++)if(LS.key(i).startsWith(K))old.push([LS.key(i),LS.getItem(LS.key(i))]);
+  try{old.forEach(([k])=>LS.removeItem(k));for(const c of['seances','encours','logs'])for(const id in o[c])LS.setItem(K+c+'/'+id,JSON.stringify(o[c][id]))}
+  catch(x){for(const c of['seances','encours','logs'])for(const id in o[c])LS.removeItem(K+c+'/'+id);old.forEach(([k,v])=>LS.setItem(k,v));return false}
+  load();tab=pick();return true}
+function sauvegarde(){dlgState=null;const j=jours(),n=logs().length;
+  dlg.innerHTML=`<h2>Sauvegarde</h2><p>${j==null?'Tu n’as pas encore fait de sauvegarde.':'Dernière sauvegarde : '+(j<1?'aujourd’hui':j<2?'hier':'il y a '+j+' jours')+'.'}</p><p class="mut">Le fichier contient ton programme et ton historique. Range-le dans Fichiers ou envoie-le-toi. Si tu supprimes l’appli, c’est lui qui te rend tes données.</p>
+  <div class="col"><button class="go" data-a="exp">Sauvegarder maintenant</button><button data-a="imp">Restaurer une sauvegarde</button><button class="txt" data-a="x">Fermer</button></div><input type="file" id="fic" accept=".json,application/json" hidden>`;
+  $('fic').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;let o=null;try{o=verifier(JSON.parse(await f.text()))}catch(x){}
+    if(!o){dlg.innerHTML='<h2>Fichier non reconnu</h2><p>Ce fichier n’est pas une sauvegarde du carnet. Rien n’a été changé.</p><div class="col"><button data-a="bk">Choisir un autre fichier</button><button class="txt" data-a="x">Fermer</button></div>';return}
+    const m=Object.keys(o.logs).length;
+    dlg.innerHTML=`<h2>Restaurer ?</h2><p>Sauvegarde du ${day(Number.isFinite(o.le)?o.le:Date.now())} : ${Object.keys(o.seances).length} séances au programme, ${m} dans l’historique.</p><p>Elle remplace tout ce qu’il y a dans le carnet${n?', y compris l’historique enregistré ici ('+n+(n>1?' séances)':' séance)'):''}.</p><div class="col"><button class="go" id="oui">Tout remplacer</button><button class="txt" data-a="x">Annuler</button></div>`;
+    $('oui').onclick=()=>{const ok=restaurer(o);close();render();say(ok?'Sauvegarde restaurée.':'La restauration n’a pas marché. Tes données sont intactes.',6000)}};
+  if(!dlg.open)dlg.showModal()}
+
+const cur=()=>S[tab],exo=id=>cur().ex.find(e=>e.id===id);
+const putS=()=>save('seances/'+tab,cur()),putD=()=>save('encours/'+tab,D[tab]??null);
+const draft=()=>D[tab]??={debut:Date.now(),fin:Date.now(),reps:{},alt:{}};
+const isAlt=e=>!!(D[tab]?.alt?.[e.id]&&e.alt),key=e=>isAlt(e)?'altKg':'kg';
+const logs=()=>Object.values(L).sort((a,b)=>b.t-a.t);
+function last(e){const a=isAlt(e);for(const l of logs())for(const x of l.ex)if(x.id===e.id&&!!x.alt===a)return{...x,t:l.t}}
+const full=(e,r)=>r&&Array.from({length:e.s},(_,i)=>r[i]).every(v=>v>=e.hi);
+
+function card(e){const a=isAlt(e),r=D[tab]?.reps?.[e.id]||[],k=e[key(e)],l=last(e),duo=a?false:e.duo,i=esc(e.id);
+return `<article><div class="r hd"><div><h2>${esc(a?e.alt:e.nom)}</h2><p class="mut">${e.s} séries de ${e.lo===e.hi?e.hi:e.lo+' à '+e.hi} reps, repos ${rest(e.repos)}</p></div><button class="txt" data-a="edit" data-e="${i}" id="m-${i}" aria-label="Modifier ${esc(e.nom)}">Modifier</button></div>
+<div class="kg"><button data-a="kg" data-d="-1" data-e="${i}" id="d-${i}" aria-label="Baisser la charge">−</button><label>${duo?'<span class="n" style="font-size:24px">2 ×</span>':''}<input id="k-${i}" data-e="${i}" inputmode="decimal" autocomplete="off" aria-label="Charge en kg" placeholder="à trouver" value="${fr(k)}"><span>kg</span></label><button data-a="kg" data-d="1" data-e="${i}" id="u-${i}" aria-label="Monter la charge">+</button></div>
+<div class="r">${Array.from({length:e.s},(_,n)=>`<button class="pl ${r[n]!=null?'on':''}" id="s-${i}-${n}" data-a="set" data-n="${n}" data-e="${i}" aria-label="Série ${n+1}${r[n]!=null?', '+r[n]+' reps':', à faire'}">${r[n]??e.hi}</button>`).join('')}</div>
+${full(e,r)?`<p class="up">Toutes les séries à ${e.hi} : tu peux monter la prochaine fois.</p>`:''}
+<div class="r last">${l?`<span class="mut" style="flex:1">Dernière fois : ${kgt(l.kg,l.duo)}, ${l.reps.map(v=>v??'–').join(' / ')}</span>`:'<span style="flex:1"></span>'}${e.alt?`<button data-a="alt" data-e="${i}" id="a-${i}">${a?'Revenir à l’exo prévu':'Machine prise ?'}</button>`:''}</div></article>`}
+
+function render(){
+  const ae=document.activeElement;if(ae?.matches?.('#main input')){dirty=true;return}
+  dirty=false;const f=ae?.id,ls=list(),H=tab==='histo';
+  if(!H&&!S[tab])tab=pick();
+  const i=ls.findIndex(s=>s.id===tab),c=H||i<0?COL[4]:COL[i%4];
+  document.documentElement.style.setProperty('--c',c[0]);document.documentElement.style.setProperty('--on',c[1]);
+  $('nav').innerHTML=ls.map(s=>`<button id="t-${esc(s.id)}" data-t="${esc(s.id)}" aria-label="${J[s.j]}, ${esc(s.titre)}" aria-current="${s.id===tab}">${J[s.j].slice(0,3)}</button>`).join('')+`<button id="t-histo" data-t="histo" aria-current="${H}">Historique</button>`;
+  $('eds').hidden=!H&&i<0;$('eds').textContent=H?'Sauvegarde':'Modifier';document.querySelector('meta[name=theme-color]').content=c[0];
+  if(H){$('title').textContent='Historique';const g=logs();$('sub').textContent=g.length?g.length+(g.length>1?' séances enregistrées':' séance enregistrée'):'';
+    $('main').innerHTML=g.length?g.map(l=>`<section class="log"><div class="r hd"><div><h2>${esc(l.titre)}</h2><p class="mut">${day(l.t)}</p></div><button class="txt" data-a="dellog" data-e="${esc(l.id)}">Supprimer</button></div><ul>${l.ex.map(x=>`<li><span>${esc(x.nom)}</span><span>${kgt(x.kg,x.duo)}<br><span class="mut">${x.reps.map(v=>v??'–').join(' / ')}</span></span></li>`).join('')}</ul></section>`).join(''):'<div class="end"><h2>Rien ici pour l’instant</h2><p>Termine une première séance et elle apparaîtra ici, avec tes charges et tes reps.</p></div>'}
+  else if(i<0){$('title').textContent='Mon carnet';$('sub').textContent='Aucune séance pour le moment';$('main').innerHTML='<div class="end"><button class="go" data-a="adds">Créer une séance</button></div>'}
+  else{const s=cur(),d=D[tab];let n=0,m=0;s.ex.forEach(e=>{m+=e.s;n+=(d?.reps?.[e.id]||[]).slice(0,e.s).filter(v=>v!=null).length});
+    $('title').textContent=s.titre;$('sub').textContent=n?`${n} séries sur ${m}${new Date(d.debut).toDateString()!==new Date().toDateString()?', commencée '+day(d.debut):''}`:`${s.ex.length} exos, ${m} séries`;
+    $('main').innerHTML=(aInstaller?'<p class="tip"><b>Installe-la avant de t’en servir :</b> dans Safari, touche Partager, puis « Sur l’écran d’accueil ». L’appli installée garde ses propres données, séparées de cette page.</p>':'')+`<p style="padding-top:16px" class="mut">Touche un disque quand la série est faite. Touche encore pour enlever une rep.</p>`+s.ex.map(card).join('')+`<div class="end"><button data-a="adde">Ajouter un exo</button><button class="go" data-a="fin" ${n?'':'disabled'}>Terminer la séance</button>${n?'<button class="txt" data-a="raz">Effacer les séries cochées</button>':''}</div>`}
+  if(f&&$(f)&&document.activeElement!==$(f))$(f).focus({preventScroll:true});
+}
+function pick(){const ls=list(),d=new Date().getDay()||7;return (ls.find(s=>D[s.id]&&new Date(D[s.id].debut).toDateString()===new Date().toDateString())||ls.find(s=>s.j>=d)||ls[0])?.id??null}
+
+/* Minuteur */
+let end=0,rang=false,ac=null,wl=null;
+/* Garde l'écran allumé pendant le repos, pour que le bip se déclenche. */
+async function veille(on){try{if(on){if(!wl||wl.released)wl=await navigator.wakeLock?.request('screen')}else{await wl?.release();wl=null}}catch(x){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&end>Date.now())veille(true)});
+function start(s){end=Date.now()+s*1000;rang=false;reglage('minuteur',end);veille(true);$('tm').hidden=false;try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(x){}tick()}
+function tick(){if(!end)return;const r=Math.ceil((end-Date.now())/1000);$('tm').classList.toggle('ok',r<=0);$('tt').textContent=r>0?Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'C’est reparti';$('tx').textContent=r>0?'Passer':'OK';
+  if(r<=0&&!rang){rang=true;veille(false);if(r>-3)try{[0,.25,.5].forEach(o=>{const a=ac.createOscillator(),g=ac.createGain();a.frequency.value=880;g.gain.value=.25;a.connect(g).connect(ac.destination);a.start(ac.currentTime+o);a.stop(ac.currentTime+o+.15)})}catch(x){}}}
+setInterval(tick,250);
+const stop=()=>{end=0;reglage('minuteur',0);veille(false);$('tm').hidden=true};
+$('tx').onclick=stop;$('t30').onclick=()=>{end=Math.max(end,Date.now())+30000;rang=false;reglage('minuteur',end);veille(true);tick()};
+
+/* Fenêtres */
+const dlg=$('dlg'),close=()=>{dlgState=null;dlg.close()};dlg.addEventListener('close',()=>{dlgState=null});
+const inp=(id,l,v,x='')=>`<label>${l}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`,D1='inputmode="decimal"',N1='inputmode="numeric"';
+function open(kind,id,vals){dlgState={kind,id,tab};let h='';
+  if(kind==='exo'){const e=id?exo(id):{nom:'',kg:null,s:3,lo:10,hi:12,repos:75,pas:2.5,alt:'',altKg:null},ix=id?cur().ex.indexOf(e):-1;
+    h=`<h2>${id?'Modifier l’exo':'Nouvel exo'}</h2><form id="fe"><div class="f">${inp('f-nom','Nom de l’exo',e.nom,'required')}</div>${inp('f-kg','Charge (kg)',fr(e.kg),D1)}${inp('f-pas','Monter de (kg)',fr(e.pas),D1)}<label class="f ck"><input type="checkbox" id="f-duo" ${e.duo?'checked':''}>Une charge dans chaque main (2 ×)</label>${inp('f-s','Séries',e.s,N1)}${inp('f-repos','Repos (secondes)',e.repos,N1)}${inp('f-lo','Reps minimum',e.lo,N1)}${inp('f-hi','Reps maximum',e.hi,N1)}${inp('f-alt','Si la machine est prise',e.alt||'')}${inp('f-ak','Charge du remplaçant',fr(e.altKg),D1)}
+    <button class="f go">Enregistrer</button>${id?`<button type="button" data-a="mv" data-d="-1" ${ix<1?'disabled':''}>Monter dans la liste</button><button type="button" data-a="mv" data-d="1" ${ix>cur().ex.length-2?'disabled':''}>Descendre</button><button type="button" class="txt" data-a="dele">Supprimer l’exo</button>`:'<span></span>'}<button type="button" class="txt" data-a="x">Annuler</button></form>`}
+  if(kind==='sea'){const s=id?S[id]:{titre:'',j:new Date().getDay()||7};
+    h=`<h2>${id?'Modifier la séance':'Nouvelle séance'}</h2><form id="fs"><div class="f">${inp('f-titre','Nom de la séance',s.titre,'required')}</div><label class="f">Jour<select id="f-j">${J.slice(1).map((n,i)=>`<option value="${i+1}" ${s.j===i+1?'selected':''}>${n}</option>`).join('')}</select></label><button class="f go">Enregistrer</button>${id?'<button type="button" class="f" data-a="adds">Créer une autre séance</button><button type="button" class="txt" data-a="dels">Supprimer la séance</button>':'<span></span>'}<button type="button" class="txt" data-a="x">Annuler</button></form>`}
+  dlg.innerHTML=h;for(const k in vals||{}){const x=$(k);if(x)x.type==='checkbox'?x.checked=vals[k]:x.value=vals[k]}
+  if(!dlg.open)dlg.showModal()}
+dlg.addEventListener('submit',ev=>{ev.preventDefault();const g=i=>$(i).value.trim(),int=(i,d,mx)=>Math.min(mx,Math.max(1,Math.round(num(g(i))??d)));
+  if(ev.target.id==='fe'){const e=dlgState.id?exo(dlgState.id):{id:uid()};if(!g('f-nom'))return;
+    Object.assign(e,{nom:g('f-nom'),kg:num(g('f-kg')),pas:num(g('f-pas'))||2.5,duo:$('f-duo').checked,s:int('f-s',3,10),repos:int('f-repos',75,900),lo:int('f-lo',8,100),hi:int('f-hi',12,100),alt:g('f-alt'),altKg:num(g('f-ak'))});
+    if(e.lo>e.hi)[e.lo,e.hi]=[e.hi,e.lo];if(!dlgState.id)cur().ex.push(e);putS()}
+  else{if(!g('f-titre'))return;const id=dlgState.id||uid(),s=S[id]??={id,ex:[],o:Date.now()};s.titre=g('f-titre');s.j=+$('f-j').value;tab=id;putS()}
+  close();render()});
+
+/* Une suppression se confirme par un deuxième appui. */
+function sure(b){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='Appuie encore pour confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=b.dataset.l}},3500);return false}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-t]');if(t){tab=t.dataset.t;render();scrollTo(0,0);return}
+  const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.e;b.dataset.l??=b.textContent;
+  if(a==='x')return close();
+  if(a==='bk')return sauvegarde();if(a==='imp')return $('fic').click();
+  if(a==='exp')return void exporter().then(ok=>{if(ok)close()});
+  if(a==='set'){const e=exo(id),d=draft(),r=d.reps[id]=Array.from({length:e.s},(_,i)=>d.reps[id]?.[i]??null),n=+b.dataset.n,v=r[n];
+    r[n]=v==null?e.hi:v>Math.max(1,e.lo-4)?v-1:null;d.fin=Date.now();putD();if(v==null)start(e.repos);render()}
+  if(a==='kg'){const e=exo(id),k=key(e);e[k]=Math.max(0,Math.round(((e[k]??0)+b.dataset.d*(e.pas||2.5))*100)/100);putS();render()}
+  if(a==='alt'){const d=draft();d.alt[id]=!d.alt[id];putD();render()}
+  if(a==='edit')open('exo',id);if(a==='adde')open('exo');if(a==='adds')open('sea');
+  if(a==='mv'){const x=cur().ex,i=x.findIndex(e=>e.id===dlgState.id),j=i+ +b.dataset.d;[x[i],x[j]]=[x[j],x[i]];putS();close();render()}
+  if(a==='dele'&&sure(b)){cur().ex=cur().ex.filter(e=>e.id!==dlgState.id);putS();close();render()}
+  if(a==='dels'&&sure(b)){save('seances/'+tab,null);if(D[tab]){delete D[tab];putD()}delete S[tab];close();render()}
+  if(a==='raz'&&sure(b)){delete D[tab];putD();stop();render()}
+  if(a==='dellog'&&sure(b)){delete L[id];save('logs/'+id,null);render()}
+  if(a==='fin'){const s=cur(),d=D[tab],lid=uid(),up=[];
+    const ex=s.ex.filter(e=>d.reps[e.id]?.some(v=>v!=null)).map(e=>{const al=isAlt(e),k=e[key(e)],r=Array.from({length:e.s},(_,i)=>d.reps[e.id][i]??null);if(full(e,r)&&k!=null)up.push({e,k:key(e),nom:al?e.alt:e.nom,v:k});return{id:e.id,nom:al?e.alt:e.nom,alt:al,kg:k??null,duo:!al&&!!e.duo,reps:r}});
+    L[lid]={id:lid,t:d.fin,sid:tab,titre:s.titre,ex};save('logs/'+lid,L[lid]);delete D[tab];putD();stop();render();scrollTo(0,0);
+    dlg.innerHTML=`<h2>Séance enregistrée</h2>${up.length?'<p>Tu as fait le maximum de reps partout sur ces exos. Tu montes pour la prochaine fois ?</p>'+up.map((u,i)=>`<div class="sug"><span>${esc(u.nom)}<br><b>${fr(u.v)} → ${fr(Math.round((u.v+(u.e.pas||2.5))*100)/100)} kg</b></span><button data-up="${i}">Monter</button></div>`).join(''):'<p>Garde les mêmes charges la prochaine fois et essaie de gagner une rep quelque part.</p>'}${jours()==null||jours()>=14?'<p class="mut" style="margin-top:16px">Pense à faire une sauvegarde, '+(jours()==null?'tu n’en as pas encore.':'la dernière date d’il y a '+jours()+' jours.')+'</p>':''}<div class="col"><button class="go" data-a="x">Fermer</button><button data-a="bk">Sauvegarde</button></div>`;
+    dlg.querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>{const u=up[x.dataset.up],q=S[s.id],e=q?.ex.find(y=>y.id===u.e.id);if(!e)return;e[u.k]=Math.round((u.v+(e.pas||2.5))*100)/100;save('seances/'+s.id,q);x.disabled=true;x.textContent='C’est noté';render()});dlg.showModal()}
+});
+$('eds').onclick=()=>tab==='histo'?sauvegarde():open('sea',tab);
+$('main').addEventListener('change',ev=>{const i=ev.target;if(!i.dataset.e)return;const e=exo(i.dataset.e);e[key(e)]=num(i.value);putS();dirty=true});
+$('main').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('input'))ev.target.blur()});
+/* Laisse passer l’appui en cours avant de redessiner. */
+$('main').addEventListener('focusout',()=>setTimeout(()=>dirty&&render(),250));
+
+/* Démarrage */
+load();
+if(!reglage('pret')){if(!Object.keys(S).length)for(const id in DEPART){S[id]={id,...DEPART[id]};save('seances/'+id,S[id])}reglage('pret',1)}
+tab=pick();render();
+const fin=+reglage('minuteur');if(fin>Date.now()){end=fin;$('tm').hidden=false;tick();veille(true)}
+navigator.storage?.persist?.();
+
+/* Mode sans réseau : sw.js garde une copie des fichiers dans le téléphone. */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(!aInstaller&&!reglage('horsligne')){reglage('horsligne',1);say('C’est prêt : ton carnet marche maintenant sans réseau.',7000)}}).catch(()=>{});
+}
+</script>
+</body></html>
